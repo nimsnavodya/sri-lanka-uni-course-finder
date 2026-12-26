@@ -89,7 +89,7 @@ export default function SearchForm({
             id="district-select"
             value={district}
             onChange={(e) => onDistrictChange(e.target.value)}
-            className="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm font-semibold text-stone-900 shadow-xs transition focus:border-red-800 focus:bg-white focus:ring-2 focus:ring-red-800/15 focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500"
+            className="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm font-semibold text-stone-900 shadow-xs transition focus:border-red-800 focus:bg-white focus:ring-2 focus:ring-red-800/15 focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500 dark:focus:bg-stone-900"
           >
             {districts.map((d) => (
               <option key={d} value={d}>
@@ -118,8 +118,8 @@ export default function SearchForm({
               placeholder="e.g. 1.6524 or -0.2500"
               className={`font-mono-code w-full rounded-xl border px-3.5 py-2.5 pr-20 text-sm font-semibold shadow-xs transition focus:bg-white focus:ring-2 focus:outline-none dark:bg-stone-950 dark:text-stone-100 ${
                 zScoreError
-                  ? 'border-red-500 bg-red-50 text-red-900 focus:border-red-600 focus:ring-red-500/20 dark:bg-red-950/30'
-                  : 'border-stone-300 bg-stone-50 text-stone-900 focus:border-red-800 focus:ring-red-800/15 dark:border-stone-700 dark:focus:border-red-500'
+                  ? 'border-red-500 bg-red-50 text-red-900 focus:border-red-600 focus:ring-red-500/20 dark:bg-red-950/30 dark:text-red-200 dark:focus:bg-red-950/50'
+                  : 'border-stone-300 bg-stone-50 text-stone-900 focus:border-red-800 focus:ring-red-800/15 dark:border-stone-700 dark:focus:border-red-500 dark:focus:bg-stone-900'
               }`}
             />
             {zScoreInput !== '' && (
@@ -288,7 +288,7 @@ export default function SearchForm({
                   value={subjectSearch}
                   onChange={(e) => setSubjectSearch(e.target.value)}
                   placeholder="Search subjects..."
-                  className="w-full rounded-lg border border-stone-200 bg-stone-50 py-1.5 pr-3 pl-8 text-xs text-stone-900 focus:border-red-700 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+                  className="w-full rounded-lg border border-stone-200 bg-stone-50 py-1.5 pr-3 pl-8 text-xs text-stone-900 focus:border-red-700 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:bg-stone-900"
                 />
               </div>
               {stream === 'Arts' && (

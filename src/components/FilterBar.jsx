@@ -202,7 +202,7 @@ export default function FilterBar({
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Course, uni, or Uni-Code..."
-              className="w-full rounded-xl border border-stone-200 bg-stone-50 py-2 pr-8 pl-9 text-sm text-stone-900 placeholder:text-stone-400 transition focus:border-red-700 focus:bg-white focus:ring-2 focus:ring-red-700/15 focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500"
+              className="w-full rounded-xl border border-stone-200 bg-stone-50 py-2 pr-8 pl-9 text-sm text-stone-900 placeholder:text-stone-400 transition focus:border-red-700 focus:bg-white focus:ring-2 focus:ring-red-700/15 focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500 dark:focus:bg-stone-900"
             />
             {searchQuery && (
               <button
@@ -230,7 +230,7 @@ export default function FilterBar({
               id="filter-university"
               value={universityFilter}
               onChange={(e) => onUniversityChange(e.target.value)}
-              className="select-clean w-full cursor-pointer appearance-none truncate rounded-xl border border-stone-200 bg-stone-50 py-2 pr-9 pl-9 text-sm font-medium text-stone-900 transition focus:border-red-700 focus:bg-white focus:ring-2 focus:ring-red-700/15 focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500"
+              className="select-clean w-full cursor-pointer appearance-none truncate rounded-xl border border-stone-200 bg-stone-50 py-2 pr-9 pl-9 text-sm font-medium text-stone-900 transition focus:border-red-700 focus:bg-white focus:ring-2 focus:ring-red-700/15 focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500 dark:focus:bg-stone-900"
             >
               <option value="">All Universities ({universities.length})</option>
               {universities.map((u) => (
@@ -256,7 +256,7 @@ export default function FilterBar({
               id="filter-sort"
               value={sortBy}
               onChange={(e) => onSortChange(e.target.value)}
-              className="select-clean w-full cursor-pointer appearance-none truncate rounded-xl border border-stone-200 bg-stone-50 py-2 pr-9 pl-9 text-sm font-medium text-stone-900 transition focus:border-red-700 focus:bg-white focus:ring-2 focus:ring-red-700/15 focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500"
+              className="select-clean w-full cursor-pointer appearance-none truncate rounded-xl border border-stone-200 bg-stone-50 py-2 pr-9 pl-9 text-sm font-medium text-stone-900 transition focus:border-red-700 focus:bg-white focus:ring-2 focus:ring-red-700/15 focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500 dark:focus:bg-stone-900"
             >
               <option value="cutoff-desc">Cutoff: High &rarr; Low</option>
               <option value="cutoff-asc">Cutoff: Low &rarr; High</option>
