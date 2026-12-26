@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
-import { AlertCircle, Bookmark, CheckCircle2, ChevronDown, ChevronUp, Info } from 'lucide-react';
+import { AlertCircle, Bookmark, Info } from 'lucide-react';
 import handbookData from '../data/handbookData.json';
 import { matchCourses } from '../utils/matcher.js';
 import Header from './Header.jsx';
@@ -14,7 +14,7 @@ const PreferenceDrawer = lazy(() => import('./PreferenceDrawer.jsx'));
 const STORAGE_SHORTLIST = 'uni_finder_shortlist_v1';
 
 export default function FinderPage({ darkMode, onToggleDark, onGoHome }) {
-  const { districts, courses, suspendedCourses = [], metadata } = handbookData;
+  const { districts, courses, metadata } = handbookData;
 
   const [shortlistIds, setShortlistIds] = useState(() => {
     try {
@@ -46,7 +46,6 @@ export default function FinderPage({ darkMode, onToggleDark, onGoHome }) {
 
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [showSuspended, setShowSuspended] = useState(false);
 
   useEffect(() => {
     try {
@@ -189,7 +188,7 @@ export default function FinderPage({ darkMode, onToggleDark, onGoHome }) {
   }, []);
 
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
+    <div className="flex min-h-screen flex-col bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
       <Header
         darkMode={darkMode}
         onToggleDark={onToggleDark}
@@ -198,7 +197,7 @@ export default function FinderPage({ darkMode, onToggleDark, onGoHome }) {
         onGoHome={onGoHome}
       />
 
-      <main className="mx-auto max-w-7xl space-y-4 px-3.5 py-4 sm:space-y-6 sm:px-6 sm:py-6 lg:px-8">
+      <main className="mx-auto w-full max-w-7xl flex-1 space-y-4 px-3.5 py-4 sm:space-y-6 sm:px-6 sm:py-6 lg:px-8">
         <SearchForm
           districts={districts}
           district={district}
@@ -221,53 +220,7 @@ export default function FinderPage({ darkMode, onToggleDark, onGoHome }) {
           </p>
         </div>
 
-        {!hasSelection ? (
-          <section className="rounded-3xl border border-dashed border-stone-300 bg-white px-5 py-10 text-center shadow-xs sm:px-8 sm:py-12 dark:border-stone-700 dark:bg-stone-900">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-red-800 dark:bg-red-950/60 dark:text-red-400">
-              <Info className="h-6 w-6" />
-            </div>
-            <h3 className="mt-3 text-base font-extrabold text-stone-900 sm:text-lg dark:text-stone-50">
-              Select your details to see matching courses
-            </h3>
-            <p className="mx-auto mt-1 max-w-md text-xs text-stone-500 sm:text-sm dark:text-stone-400">
-              Choose your district and A/L subject stream above to view courses and 2024/2025 cut-off Z-scores.
-            </p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${
-                  district
-                    ? 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
-                    : 'border-stone-200 bg-stone-50 text-stone-600 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-400'
-                }`}
-              >
-                {district ? <CheckCircle2 className="h-3.5 w-3.5" /> : null}
-                {district ? `District: ${district}` : '1. Select your District'}
-              </span>
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${
-                  stream
-                    ? 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
-                    : 'border-stone-200 bg-stone-50 text-stone-600 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-400'
-                }`}
-              >
-                {stream ? <CheckCircle2 className="h-3.5 w-3.5" /> : null}
-                {stream ? `Stream: ${stream}` : '2. Choose your Subject Stream'}
-              </span>
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${
-                  hasZScore
-                    ? 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
-                    : 'border-stone-200 bg-stone-50 text-stone-600 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-400'
-                }`}
-              >
-                {hasZScore ? <CheckCircle2 className="h-3.5 w-3.5" /> : null}
-                {hasZScore
-                  ? `Z-Score: ${parsedZScore.toFixed(4)}`
-                  : '3. Enter your Z-Score (optional to browse cutoffs)'}
-              </span>
-            </div>
-          </section>
-        ) : (
+        {hasSelection && (
           <>
             <StatsSummary stats={matched.stats} hasZScore={hasZScore} />
 
@@ -558,32 +511,6 @@ export default function FinderPage({ darkMode, onToggleDark, onGoHome }) {
           </>
         )}
 
-        {/* Suspended GWUIM courses note */}
-        {suspendedCourses.length > 0 && (
-          <section className="rounded-2xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900">
-            <button
-              type="button"
-              onClick={() => setShowSuspended((v) => !v)}
-              className="flex w-full items-center justify-between text-left text-xs font-semibold text-stone-700 dark:text-stone-300"
-            >
-              <span>
-                Note: {suspendedCourses.length} Gampaha Wickramarachchi University (GWUIM) programmes are temporarily
-                suspended for 2025/2026
-              </span>
-              {showSuspended ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-            </button>
-            {showSuspended && (
-              <ul className="mt-3 grid grid-cols-1 gap-2 border-t border-stone-100 pt-3 text-xs text-stone-600 sm:grid-cols-2 dark:border-stone-800 dark:text-stone-400">
-                {suspendedCourses.map((sc) => (
-                  <li key={sc.courseName} className="rounded-lg bg-stone-50 p-2.5 dark:bg-stone-950">
-                    <p className="font-semibold text-stone-800 dark:text-stone-200">{sc.courseName}</p>
-                    <p className="mt-0.5 text-[11px]">{sc.reason}</p>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        )}
       </main>
 
       <footer className="no-print mt-12 border-t border-stone-200 bg-white py-6 text-center text-xs text-stone-500 dark:border-stone-800 dark:bg-stone-950 dark:text-stone-400">
