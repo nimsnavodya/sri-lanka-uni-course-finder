@@ -47,7 +47,7 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [universityFilter, setUniversityFilter] = useState('');
   const [sortBy, setSortBy] = useState('cutoff-desc');
-  const [viewMode, setViewMode] = useState('grid');
+  const [viewMode, setViewMode] = useState('table');
   const [flags, setFlags] = useState({
     allIslandOnly: false,
     aptitudeOnly: false,
