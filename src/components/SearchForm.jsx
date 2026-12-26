@@ -65,9 +65,6 @@ export default function SearchForm({
           <h2 className="text-lg font-extrabold tracking-tight text-stone-900 sm:text-2xl dark:text-stone-50">
             Check which State University courses match your Z-score
           </h2>
-          <p className="mt-1 text-xs text-stone-500 sm:text-sm dark:text-stone-400">
-            Select your district, A/L stream, optional 3 subjects, and Z-score to filter accurately by UGC rules.
-          </p>
         </div>
       </div>
 
