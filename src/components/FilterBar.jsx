@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import {
   ArrowUpDown,
   Building2,
   ChevronDown,
+  ChevronUp,
   Globe,
   Layers,
   LayoutGrid,
@@ -40,6 +42,8 @@ export default function FilterBar({
   viewMode,
   onViewModeChange,
 }) {
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
+
   const tabs = [
     {
       id: 'eligible',
@@ -73,17 +77,18 @@ export default function FilterBar({
 
   const aptitudeMode = flags.aptitudeOnly ? 'only' : flags.hideAptitude ? 'hide' : 'all';
 
-  const activeFilterCount =
-    (searchQuery.trim() ? 1 : 0) +
-    (universityFilter ? 1 : 0) +
+  const quickFilterCount =
     (flags.allIslandOnly ? 1 : 0) +
     (flags.multiStreamOnly ? 1 : 0) +
     (aptitudeMode !== 'all' ? 1 : 0);
 
+  const activeFilterCount =
+    (searchQuery.trim() ? 1 : 0) + (universityFilter ? 1 : 0) + quickFilterCount;
+
   return (
     <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs dark:border-stone-800 dark:bg-stone-900">
       {/* Tier 1: Category Tabs & Layout Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-stone-200/80 px-3.5 py-3 sm:gap-3 sm:px-4 dark:border-stone-800">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200/80 px-3 py-2.5 md:gap-3 md:px-4 md:py-3 dark:border-stone-800">
         <div
           className="grid w-full grid-cols-2 gap-1 rounded-xl bg-stone-100 p-1 sm:inline-flex sm:w-auto sm:flex-wrap dark:bg-stone-950"
           role="tablist"
@@ -98,7 +103,7 @@ export default function FilterBar({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => onTabChange(tab.id)}
-                className={`inline-flex items-center justify-between gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold transition sm:justify-start sm:gap-2 sm:px-3 sm:py-1.5 sm:text-sm ${
+                className={`inline-flex items-center justify-between gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition sm:justify-start sm:gap-2 sm:px-3 sm:text-sm ${
                   isActive
                     ? 'bg-red-800 text-white shadow-xs dark:bg-red-700'
                     : 'text-stone-700 hover:bg-white/80 hover:text-stone-900 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-stone-100'
@@ -165,7 +170,7 @@ export default function FilterBar({
               onClick={() => onViewModeChange('grid')}
               aria-label="Card grid view"
               aria-pressed={viewMode === 'grid'}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition sm:py-1.5 ${
                 viewMode === 'grid'
                   ? 'bg-white text-red-800 shadow-xs dark:bg-stone-800 dark:text-red-400'
                   : 'text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200'
@@ -179,7 +184,7 @@ export default function FilterBar({
               onClick={() => onViewModeChange('table')}
               aria-label="Compact table view"
               aria-pressed={viewMode === 'table'}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition sm:py-1.5 ${
                 viewMode === 'table'
                   ? 'bg-white text-red-800 shadow-xs dark:bg-stone-800 dark:text-red-400'
                   : 'text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200'
@@ -192,31 +197,31 @@ export default function FilterBar({
         </div>
       </div>
 
-      {/* Tier 2: Labeled Search, University & Sort Controls */}
-      <div className="grid grid-cols-1 gap-3 px-3.5 py-3 sm:gap-3.5 sm:px-4 sm:py-3.5 md:grid-cols-12">
-        <div className="md:col-span-5">
+      {/* Tier 2: Compact 2-Col Mobile / 12-Col Desktop Search, University & Sort */}
+      <div className="grid grid-cols-2 gap-2 px-3 py-2.5 md:grid-cols-12 md:gap-3.5 md:px-4 md:py-3.5">
+        <div className="col-span-2 md:col-span-5">
           <label
             htmlFor="filter-search"
-            className="mb-1.5 block text-[11px] font-bold tracking-wider text-stone-500 uppercase dark:text-stone-400"
+            className="sr-only text-[11px] font-bold tracking-wider text-stone-500 uppercase md:not-sr-only md:mb-1.5 md:block dark:text-stone-400"
           >
             Search
           </label>
           <div className="relative">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-stone-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-stone-400 md:left-3 md:h-4 md:w-4" />
             <input
               id="filter-search"
               type="text"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Course, uni, or Uni-Code..."
-              className="w-full rounded-xl border border-stone-200 bg-stone-50 py-2.5 pr-8 pl-9 text-base text-stone-900 placeholder:text-stone-400 transition focus:border-red-700 focus:bg-white focus:ring-2 focus:ring-red-700/15 focus:outline-none sm:py-2 sm:text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500 dark:focus:bg-stone-900"
+              className="w-full rounded-xl border border-stone-200 bg-stone-50 py-2 pr-8 pl-8 text-xs text-stone-900 placeholder:text-stone-400 transition focus:border-red-700 focus:bg-white focus:ring-2 focus:ring-red-700/15 focus:outline-none sm:text-sm md:pl-9 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500 dark:focus:bg-stone-900"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => onSearchChange('')}
                 aria-label="Clear search"
-                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-md p-0.5 text-stone-400 transition hover:bg-stone-200 hover:text-stone-700 dark:hover:bg-stone-800 dark:hover:text-stone-200"
+                className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-0.5 text-stone-400 transition hover:bg-stone-200 hover:text-stone-700 dark:hover:bg-stone-800 dark:hover:text-stone-200"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -224,20 +229,20 @@ export default function FilterBar({
           </div>
         </div>
 
-        <div className="md:col-span-4">
+        <div className="col-span-1 md:col-span-4">
           <label
             htmlFor="filter-university"
-            className="mb-1.5 block text-[11px] font-bold tracking-wider text-stone-500 uppercase dark:text-stone-400"
+            className="sr-only text-[11px] font-bold tracking-wider text-stone-500 uppercase md:not-sr-only md:mb-1.5 md:block dark:text-stone-400"
           >
             University
           </label>
           <div className="relative">
-            <Building2 className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-stone-400" />
+            <Building2 className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-stone-400 md:left-3 md:h-4 md:w-4" />
             <select
               id="filter-university"
               value={universityFilter}
               onChange={(e) => onUniversityChange(e.target.value)}
-              className="select-clean w-full cursor-pointer appearance-none truncate rounded-xl border border-stone-200 bg-stone-50 py-2.5 pr-9 pl-9 text-base font-medium text-stone-900 transition focus:border-red-700 focus:bg-white focus:ring-2 focus:ring-red-700/15 focus:outline-none sm:py-2 sm:text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500 dark:focus:bg-stone-900"
+              className="select-clean w-full cursor-pointer appearance-none truncate rounded-xl border border-stone-200 bg-stone-50 py-2 pr-7 pl-7 text-[11.5px] font-medium text-stone-900 transition focus:border-red-700 focus:bg-white focus:ring-2 focus:ring-red-700/15 focus:outline-none sm:text-sm md:pr-9 md:pl-9 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500 dark:focus:bg-stone-900"
             >
               <option value="">All Universities ({universities.length})</option>
               {universities.map((u) => (
@@ -246,24 +251,24 @@ export default function FilterBar({
                 </option>
               ))}
             </select>
-            <ChevronDown className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-stone-400" />
+            <ChevronDown className="pointer-events-none absolute top-1/2 right-2 h-3.5 w-3.5 -translate-y-1/2 text-stone-400 md:right-3 md:h-4 md:w-4" />
           </div>
         </div>
 
-        <div className="md:col-span-3">
+        <div className="col-span-1 md:col-span-3">
           <label
             htmlFor="filter-sort"
-            className="mb-1.5 block text-[11px] font-bold tracking-wider text-stone-500 uppercase dark:text-stone-400"
+            className="sr-only text-[11px] font-bold tracking-wider text-stone-500 uppercase md:not-sr-only md:mb-1.5 md:block dark:text-stone-400"
           >
             Sort By
           </label>
           <div className="relative">
-            <ArrowUpDown className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-stone-400" />
+            <ArrowUpDown className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-stone-400 md:left-3 md:h-4 md:w-4" />
             <select
               id="filter-sort"
               value={sortBy}
               onChange={(e) => onSortChange(e.target.value)}
-              className="select-clean w-full cursor-pointer appearance-none truncate rounded-xl border border-stone-200 bg-stone-50 py-2.5 pr-9 pl-9 text-base font-medium text-stone-900 transition focus:border-red-700 focus:bg-white focus:ring-2 focus:ring-red-700/15 focus:outline-none sm:py-2 sm:text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500 dark:focus:bg-stone-900"
+              className="select-clean w-full cursor-pointer appearance-none truncate rounded-xl border border-stone-200 bg-stone-50 py-2 pr-7 pl-7 text-[11.5px] font-medium text-stone-900 transition focus:border-red-700 focus:bg-white focus:ring-2 focus:ring-red-700/15 focus:outline-none sm:text-sm md:pr-9 md:pl-9 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500 dark:focus:bg-stone-900"
             >
               <option value="cutoff-desc">Cutoff: High &rarr; Low</option>
               <option value="cutoff-asc">Cutoff: Low &rarr; High</option>
@@ -271,21 +276,59 @@ export default function FilterBar({
               <option value="university-asc">University (A&ndash;Z)</option>
               <option value="course-asc">Course (A&ndash;Z)</option>
             </select>
-            <ChevronDown className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-stone-400" />
+            <ChevronDown className="pointer-events-none absolute top-1/2 right-2 h-3.5 w-3.5 -translate-y-1/2 text-stone-400 md:right-3 md:h-4 md:w-4" />
           </div>
         </div>
       </div>
 
-      {/* Tier 3: Structured Quick Filters Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-stone-200/80 bg-stone-50/80 px-3.5 py-2.5 sm:gap-3 sm:px-4 dark:border-stone-800 dark:bg-stone-950/60">
+      {/* Tier 3: Collapsible Mobile Toggle Row */}
+      <div className="flex items-center justify-between border-t border-stone-200/80 bg-stone-50/80 px-3 py-2 md:hidden dark:border-stone-800 dark:bg-stone-950/60">
+        <button
+          type="button"
+          onClick={() => setShowMobileFilters((v) => !v)}
+          aria-expanded={showMobileFilters}
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-stone-700 dark:text-stone-300"
+        >
+          <SlidersHorizontal className="h-3.5 w-3.5 text-stone-500 dark:text-stone-400" />
+          <span>Filters</span>
+          {quickFilterCount > 0 && (
+            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-red-800 px-1 text-[10px] font-bold text-white tabular-nums dark:bg-red-700">
+              {quickFilterCount}
+            </span>
+          )}
+          {showMobileFilters ? (
+            <ChevronUp className="h-3.5 w-3.5 text-stone-400" />
+          ) : (
+            <ChevronDown className="h-3.5 w-3.5 text-stone-400" />
+          )}
+        </button>
+
+        {activeFilterCount > 0 && (
+          <button
+            type="button"
+            onClick={onResetFilters}
+            className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-2 py-1 text-[11px] font-semibold text-stone-700 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300"
+          >
+            <RotateCcw className="h-3 w-3" />
+            <span>Reset</span>
+          </button>
+        )}
+      </div>
+
+      {/* Tier 3: Quick Filters Strip (collapsible on mobile, always shown on desktop) */}
+      <div
+        className={`${
+          showMobileFilters ? 'flex' : 'hidden'
+        } flex-wrap items-center justify-between gap-2 border-t border-stone-200/80 bg-stone-50/80 px-3 py-2 md:flex md:gap-3 md:px-4 md:py-2.5 dark:border-stone-800 dark:bg-stone-950/60`}
+      >
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          {/* Micro label */}
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-stone-500 uppercase dark:text-stone-400">
+          {/* Micro label (desktop only, mobile uses toggle row above) */}
+          <div className="hidden items-center gap-1.5 text-[11px] font-bold tracking-wider text-stone-500 uppercase md:inline-flex dark:text-stone-400">
             <SlidersHorizontal className="h-3.5 w-3.5" />
             <span>Filters</span>
           </div>
 
-          <span className="hidden h-4 w-px bg-stone-200 sm:block dark:bg-stone-700" aria-hidden="true" />
+          <span className="hidden h-4 w-px bg-stone-200 md:block dark:bg-stone-700" aria-hidden="true" />
 
           {/* Aptitude Test 3-way segmented control */}
           <div className="flex items-center gap-2">
@@ -305,7 +348,7 @@ export default function FilterBar({
                     type="button"
                     aria-pressed={active}
                     onClick={() => onSetAptitudeMode(opt.id)}
-                    className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition sm:py-1 ${
+                    className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
                       active
                         ? 'bg-red-800 text-white shadow-xs dark:bg-red-700'
                         : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100'
@@ -318,7 +361,7 @@ export default function FilterBar({
             </div>
           </div>
 
-          <span className="hidden h-4 w-px bg-stone-200 sm:block dark:bg-stone-700" aria-hidden="true" />
+          <span className="hidden h-4 w-px bg-stone-200 md:block dark:bg-stone-700" aria-hidden="true" />
 
           {/* Admission / Stream toggle pills */}
           <div className="flex flex-wrap items-center gap-2">
@@ -326,7 +369,7 @@ export default function FilterBar({
               type="button"
               aria-pressed={flags.allIslandOnly}
               onClick={() => onToggleFlag('allIslandOnly')}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition sm:py-1 ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition ${
                 flags.allIslandOnly
                   ? 'border-red-700 bg-red-50 text-red-900 shadow-xs dark:border-red-500 dark:bg-red-950/60 dark:text-red-200'
                   : 'border-stone-200 bg-white text-stone-600 hover:border-stone-300 hover:bg-stone-100/70 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-200'
@@ -340,7 +383,7 @@ export default function FilterBar({
               type="button"
               aria-pressed={flags.multiStreamOnly}
               onClick={() => onToggleFlag('multiStreamOnly')}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition sm:py-1 ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition ${
                 flags.multiStreamOnly
                   ? 'border-red-700 bg-red-50 text-red-900 shadow-xs dark:border-red-500 dark:bg-red-950/60 dark:text-red-200'
                   : 'border-stone-200 bg-white text-stone-600 hover:border-stone-300 hover:bg-stone-100/70 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-200'
@@ -352,9 +395,9 @@ export default function FilterBar({
           </div>
         </div>
 
-        {/* Active filter count + Reset */}
+        {/* Active filter count + Reset (desktop only, mobile uses toggle row above) */}
         {activeFilterCount > 0 && (
-          <div className="flex items-center gap-2">
+          <div className="hidden items-center gap-2 md:flex">
             <span className="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-bold text-red-800 tabular-nums dark:bg-red-950/70 dark:text-red-300">
               {activeFilterCount} active
             </span>
