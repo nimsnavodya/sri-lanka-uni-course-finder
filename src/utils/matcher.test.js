@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import handbookData from '../data/handbookData.json' with { type: 'json' };
+import { LANDING_META } from '../data/landingMeta.js';
 import { matchCourses, validateArtsCombination } from './matcher.js';
 
 const { courses } = handbookData;
@@ -222,5 +223,12 @@ describe('UGC Course Matcher', () => {
     expect(empty.stats.totalStreamCourses).toBe(0);
     expect(empty.stats.eligibleCount).toBe(0);
     expect(empty.stats.highestCutoff).toBeNull();
+  });
+
+  it('keeps LANDING_META counts in sync with handbookData.json', () => {
+    expect(LANDING_META.totalCourses).toBe(handbookData.courses.length);
+    expect(LANDING_META.totalDistricts).toBe(handbookData.districts.length);
+    expect(LANDING_META.totalUniversities).toBe(new Set(handbookData.courses.map((c) => c.university)).size);
+    expect(LANDING_META.cutoffYear).toBe(handbookData.metadata.cutoffYear);
   });
 });

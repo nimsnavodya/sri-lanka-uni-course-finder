@@ -1,6 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUp, Bookmark, Check, Copy, FileDown, Trash2, X } from 'lucide-react';
-import { printPreferencePdf } from '../utils/printPreferencePdf.js';
 
 export default function PreferenceDrawer({
   open,
@@ -18,6 +17,20 @@ export default function PreferenceDrawer({
   onSelectCourse,
 }) {
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open, onClose]);
 
   if (!open) return null;
 
@@ -41,7 +54,8 @@ export default function PreferenceDrawer({
     }
   };
 
-  const handlePrint = () => {
+  const handlePrint = async () => {
+    const { printPreferencePdf } = await import('../utils/printPreferencePdf.js');
     printPreferencePdf({
       shortlist,
       district,

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { Bookmark, Check, Clock, Copy, Globe, Info, Layers, Palette } from 'lucide-react';
 
 export function formatMargin(margin) {
@@ -7,7 +7,7 @@ export function formatMargin(margin) {
   return `${sign}${margin.toFixed(4)}`;
 }
 
-export default function CourseCard({ course, zScore, isSaved, onToggleSave, onOpenDetail }) {
+function CourseCard({ course, zScore, isSaved, onToggleSave, onOpenDetail }) {
   const [copiedCode, setCopiedCode] = useState(false);
 
   const handleCopyCode = async (e) => {
@@ -184,3 +184,5 @@ export default function CourseCard({ course, zScore, isSaved, onToggleSave, onOp
     </article>
   );
 }
+
+export default memo(CourseCard);

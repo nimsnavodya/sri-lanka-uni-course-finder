@@ -61,6 +61,7 @@ export default function LandingPage({
   darkMode,
   onToggleDark,
   onContinue,
+  onPrefetch,
 }) {
   const coursesCount = useCountUp(metadata.totalCourses, 2000);
   const universitiesCount = useCountUp(totalUniversities, 2000);
@@ -121,6 +122,9 @@ export default function LandingPage({
             <button
               type="button"
               onClick={onContinue}
+              onMouseEnter={onPrefetch}
+              onTouchStart={onPrefetch}
+              onFocus={onPrefetch}
               className="group inline-flex w-full items-center justify-center gap-2.5 rounded-2xl bg-red-800 px-8 py-3.5 text-base font-bold text-white shadow-md shadow-red-950/20 transition hover:bg-red-900 focus:ring-4 focus:ring-red-800/25 focus:outline-none sm:w-auto sm:py-4 dark:bg-red-700 dark:hover:bg-red-600"
             >
               <span>Find My Courses</span>

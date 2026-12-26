@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Bookmark, BookOpen, Clock, Globe, GraduationCap, MapPin, Palette, Users, X } from 'lucide-react';
 import { getCourseRule } from '../utils/matcher.js';
 
@@ -10,6 +11,20 @@ export default function CourseDetailModal({
   onToggleSave,
   onClose,
 }) {
+  useEffect(() => {
+    if (!course) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [course, onClose]);
+
   if (!course) return null;
 
   const rule = getCourseRule(course.courseCode);

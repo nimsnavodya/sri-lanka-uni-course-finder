@@ -41,6 +41,11 @@ html.dark {
   font-variant-numeric: tabular-nums;
 }
 
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 108px;
+}
+
 select.select-clean {
   -webkit-appearance: none !important;
   -moz-appearance: none !important;
