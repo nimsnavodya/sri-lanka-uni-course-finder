@@ -54,8 +54,8 @@ export default function FilterBar({
     },
     {
       id: 'borderline',
-      label: 'Close / Borderline',
-      shortLabel: 'Borderline',
+      label: 'Boat Round',
+      shortLabel: 'Boat Round',
       count: hasZScore ? counts.borderline : null,
       dot: 'bg-amber-500',
     },

@@ -12,9 +12,9 @@ export default function StatsSummary({ stats, hasZScore }) {
       border: 'border-emerald-200/70 dark:border-emerald-900/60',
     },
     {
-      label: 'Close / Borderline',
+      label: 'Boat Round',
       value: hasZScore ? stats.borderlineCount : '—',
-      sub: hasZScore ? `Within +${stats.borderlineMargin.toFixed(2)} of your Z-score` : 'Almost reachable options',
+      sub: hasZScore ? `Within +${stats.borderlineMargin.toFixed(2)} of cutoff (vacancies)` : 'Slightly below cutoff',
       icon: TrendingUp,
       accent: 'text-amber-700 dark:text-amber-400',
       bg: 'bg-amber-50 dark:bg-amber-950/40',

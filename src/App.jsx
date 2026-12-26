@@ -392,9 +392,9 @@ export default function App() {
             <h3 className="mt-3 text-base font-bold text-stone-900 dark:text-stone-100">
               No matching courses found
             </h3>
-            <p className="mx-auto mt-1 max-w-md text-xs text-stone-500 dark:text-stone-400">
+            <p className="mx-auto mt-1 max-w-md text-xs text-stone-500 sm:text-sm dark:text-stone-400">
               {effectiveTab === 'eligible'
-                ? 'Try checking the "Close / Borderline" tab, widening the margin, or verifying your selected 3 subjects.'
+                ? 'Try checking the "Boat Round" tab, widening the margin, or verifying your selected 3 subjects.'
                 : 'Try clearing your search or filter chips to see more courses.'}
             </p>
             {effectiveTab === 'eligible' && matched.borderline.length > 0 && (
@@ -403,7 +403,7 @@ export default function App() {
                 onClick={() => setActiveTab('borderline')}
                 className="mt-4 rounded-xl bg-amber-600 px-4 py-2 text-xs font-semibold text-white hover:bg-amber-700"
               >
-                View {matched.borderline.length} Close / Borderline Courses
+                View {matched.borderline.length} Boat Round Courses
               </button>
             )}
           </div>

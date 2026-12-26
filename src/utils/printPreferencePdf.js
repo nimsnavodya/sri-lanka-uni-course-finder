@@ -51,7 +51,7 @@ function getRowStatus(course, district, zScore, borderlineMargin) {
     return {
       cutoffText: cutoff.toFixed(4),
       statusKey: 'borderline',
-      badgeLabel: 'Borderline',
+      badgeLabel: 'Boat Round',
       marginText: formatSigned(margin),
     };
   }
@@ -481,7 +481,7 @@ export function buildPreferencePdfBody({
       <span class="num mono">${hasZ ? eligibleCount : '—'}</span>
     </div>
     <div class="kpi-pill kpi-borderline">
-      <span>Borderline (+${borderlineMargin.toFixed(2)})</span>
+      <span>Boat Round (+${borderlineMargin.toFixed(2)})</span>
       <span class="num mono">${hasZ ? borderlineCount : '—'}</span>
     </div>
     <div class="kpi-pill kpi-special">
