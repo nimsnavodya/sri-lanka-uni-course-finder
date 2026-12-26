@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { AlertTriangle, Check, ChevronDown, ChevronUp, MapPin, Search, Sparkles, X } from 'lucide-react';
+import { AlertTriangle, Check, ChevronDown, ChevronUp, MapPin, Search, X } from 'lucide-react';
 import { ARTS_BASKETS, STREAM_PRESETS, STREAMS, SUBJECTS_BY_STREAM } from '../data/subjects.js';
 import { validateArtsCombination } from '../utils/matcher.js';
 
@@ -62,11 +62,7 @@ export default function SearchForm({
     <section className="rounded-2xl border border-stone-200/90 bg-white p-4 shadow-sm sm:rounded-3xl sm:p-6 dark:border-stone-800 dark:bg-stone-900">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3 sm:mb-5">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-red-800 dark:bg-red-950/60 dark:text-red-300">
-            <Sparkles className="h-3 w-3" />
-            Academic Year 2025/2026 Guide
-          </span>
-          <h2 className="mt-2 text-lg font-extrabold tracking-tight text-stone-900 sm:text-2xl dark:text-stone-50">
+          <h2 className="text-lg font-extrabold tracking-tight text-stone-900 sm:text-2xl dark:text-stone-50">
             Check which State University courses match your Z-score
           </h2>
           <p className="mt-1 text-xs text-stone-500 sm:text-sm dark:text-stone-400">
@@ -120,7 +116,7 @@ export default function SearchForm({
               value={zScoreInput}
               onChange={(e) => onZScoreChange(e.target.value)}
               placeholder="e.g. 1.6524 or -0.2500"
-              className={`font-mono-code w-full rounded-xl border px-3.5 py-2.5 pr-20 text-base font-semibold shadow-xs transition focus:bg-white focus:ring-2 focus:outline-none sm:text-sm dark:bg-stone-950 dark:text-stone-100 ${
+              className={`no-spinner font-mono-code w-full rounded-xl border px-3.5 py-2.5 pr-20 text-base font-semibold shadow-xs transition focus:bg-white focus:ring-2 focus:outline-none sm:text-sm dark:bg-stone-950 dark:text-stone-100 ${
                 zScoreError
                   ? 'border-red-500 bg-red-50 text-red-900 focus:border-red-600 focus:ring-red-500/20 dark:bg-red-950/30 dark:text-red-200 dark:focus:bg-red-950/50'
                   : 'border-stone-300 bg-stone-50 text-stone-900 focus:border-red-800 focus:ring-red-800/15 dark:border-stone-700 dark:focus:border-red-500 dark:focus:bg-stone-900'

@@ -1,11 +1,17 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowUp, Bookmark, Check, Copy, Printer, Trash2, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Bookmark, Check, Copy, FileDown, Trash2, X } from 'lucide-react';
+import { printPreferencePdf } from '../utils/printPreferencePdf.js';
 
 export default function PreferenceDrawer({
   open,
   onClose,
   shortlist,
   district,
+  stream,
+  selectedSubjects,
+  zScore,
+  borderlineMargin,
+  metadata,
   onRemove,
   onMove,
   onClear,
@@ -36,7 +42,15 @@ export default function PreferenceDrawer({
   };
 
   const handlePrint = () => {
-    window.print();
+    printPreferencePdf({
+      shortlist,
+      district,
+      stream,
+      selectedSubjects,
+      zScore,
+      borderlineMargin,
+      metadata,
+    });
   };
 
   return (
@@ -61,6 +75,7 @@ export default function PreferenceDrawer({
               </h2>
               <p className="text-xs text-stone-500 dark:text-stone-400">
                 {shortlist.length} saved {shortlist.length === 1 ? 'course' : 'courses'} &bull; {district}
+                {stream ? ` • ${stream}` : ''}
               </p>
             </div>
           </div>
@@ -173,8 +188,8 @@ export default function PreferenceDrawer({
                 onClick={handlePrint}
                 className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm font-semibold text-stone-700 transition hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
               >
-                <Printer className="h-4 w-4" />
-                Print
+                <FileDown className="h-4 w-4" />
+                Save PDF
               </button>
               <button
                 type="button"

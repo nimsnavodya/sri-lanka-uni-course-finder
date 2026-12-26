@@ -628,6 +628,11 @@ export default function App() {
         onClose={() => setDrawerOpen(false)}
         shortlist={shortlistCourses}
         district={district}
+        stream={stream}
+        selectedSubjects={selectedSubjects}
+        zScore={parsedZScore}
+        borderlineMargin={borderlineMargin}
+        metadata={metadata}
         onRemove={toggleSave}
         onMove={moveShortlist}
         onClear={() => setShortlistIds([])}
