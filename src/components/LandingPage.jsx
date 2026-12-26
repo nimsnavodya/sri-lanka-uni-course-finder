@@ -113,8 +113,8 @@ export default function LandingPage({
             &amp;{' '}
             <span className="font-bold text-stone-900 dark:text-stone-100">
               2024/2025 Cut-off Z-Scores
-            </span>{' '}
-            (G.C.E. A/L Examination 2024, after re-scrutiny)
+            </span>
+            <span className="mt-1 block">(G.C.E. A/L Examination 2024, after re-scrutiny)</span>
           </p>
 
           <div className="mt-6 flex flex-col items-center justify-center sm:mt-8 sm:flex-row">
