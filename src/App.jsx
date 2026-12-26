@@ -3,6 +3,7 @@ import { AlertCircle, Bookmark, ChevronDown, ChevronUp, Info } from 'lucide-reac
 import handbookData from './data/handbookData.json';
 import { matchCourses } from './utils/matcher.js';
 import Header from './components/Header.jsx';
+import LandingPage from './components/LandingPage.jsx';
 import SearchForm from './components/SearchForm.jsx';
 import StatsSummary from './components/StatsSummary.jsx';
 import FilterBar from './components/FilterBar.jsx';
@@ -15,6 +16,39 @@ const STORAGE_SHORTLIST = 'uni_finder_shortlist_v1';
 
 export default function App() {
   const { districts, courses, suspendedCourses = [], metadata } = handbookData;
+
+  const [page, setPage] = useState(() =>
+    typeof window !== 'undefined' && window.location.hash === '#finder' ? 'finder' : 'landing',
+  );
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setPage(window.location.hash === '#finder' ? 'finder' : 'landing');
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const totalUniversities = useMemo(
+    () => new Set(courses.map((c) => c.university)).size,
+    [courses],
+  );
+
+  const goToFinder = () => {
+    if (window.location.hash !== '#finder') {
+      window.location.hash = 'finder';
+    }
+    setPage('finder');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  const goToLanding = () => {
+    if (window.location.hash) {
+      window.history.pushState(null, '', window.location.pathname + window.location.search);
+    }
+    setPage('landing');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
 
   const [darkMode, setDarkMode] = useState(() => {
     try {
@@ -203,6 +237,18 @@ export default function App() {
     });
   };
 
+  if (page === 'landing') {
+    return (
+      <LandingPage
+        metadata={metadata}
+        totalUniversities={totalUniversities}
+        darkMode={darkMode}
+        onToggleDark={() => setDarkMode((v) => !v)}
+        onContinue={goToFinder}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
       <Header
@@ -210,6 +256,7 @@ export default function App() {
         onToggleDark={() => setDarkMode((v) => !v)}
         shortlistCount={shortlistCourses.length}
         onOpenShortlist={() => setDrawerOpen(true)}
+        onGoHome={goToLanding}
       />
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
