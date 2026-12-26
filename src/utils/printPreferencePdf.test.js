@@ -70,7 +70,7 @@ describe('printPreferencePdf utilities', () => {
     expect(html).toContain('Eligible');
     expect(html).toContain('1.6852');
     expect(html).toContain('-0.0352');
-    expect(html).toContain('Boat Round');
+    expect(html).toContain('+0.10');
 
     // Tags & O/L notes
     expect(html).toContain('All-Island (*)');
