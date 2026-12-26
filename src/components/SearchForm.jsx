@@ -100,7 +100,7 @@ export default function SearchForm({
             htmlFor="zscore-input"
             className="mb-1.5 block text-xs font-bold tracking-wide text-stone-700 uppercase dark:text-stone-300"
           >
-            Your G.C.E. (A/L) Z-Score
+            G.C.E. (A/L) Z-Score
           </label>
           <div className="relative">
             <input
