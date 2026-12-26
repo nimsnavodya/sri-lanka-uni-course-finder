@@ -125,7 +125,7 @@ export default function LandingPage({
               onMouseEnter={onPrefetch}
               onTouchStart={onPrefetch}
               onFocus={onPrefetch}
-              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-2xl bg-red-800 px-8 py-3.5 text-base font-bold text-white shadow-md shadow-red-950/20 transition hover:bg-red-900 focus:ring-4 focus:ring-red-800/25 focus:outline-none sm:w-auto sm:py-4 dark:bg-red-700 dark:hover:bg-red-600"
+              className="group inline-flex w-auto items-center justify-center gap-2.5 rounded-2xl bg-red-800 px-6 py-3.5 text-base font-bold text-white shadow-md shadow-red-950/20 transition hover:bg-red-900 focus:ring-4 focus:ring-red-800/25 focus:outline-none sm:px-8 sm:py-4 dark:bg-red-700 dark:hover:bg-red-600"
             >
               <span>Find My Courses</span>
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
