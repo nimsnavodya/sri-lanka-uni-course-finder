@@ -133,28 +133,28 @@ export default function LandingPage({
         <section className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-5 md:grid-cols-2">
           {/* Card 1: 2025/2026 Handbook */}
           <div className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-4 shadow-xs sm:rounded-3xl sm:p-6 dark:border-stone-800 dark:bg-stone-900">
-            <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
-              <div className="rounded-xl bg-stone-50 p-2.5 text-center sm:p-3 dark:bg-stone-950">
-                <p className="font-mono-code text-lg font-extrabold text-stone-900 tabular-nums sm:text-xl dark:text-stone-50">
+            <div className="grid grid-cols-3 divide-x divide-stone-100 dark:divide-stone-800">
+              <div className="bg-white px-2 py-2 text-center sm:px-3 sm:py-3 dark:bg-stone-900">
+                <p className="font-mono-code text-3xl font-extrabold text-stone-900 tabular-nums sm:text-4xl dark:text-stone-50">
                   {coursesCount}
                 </p>
-                <p className="mt-0.5 text-[10px] font-medium text-stone-500 sm:text-[11px] dark:text-stone-400">
+                <p className="mt-1 text-[10px] font-medium text-stone-500 sm:text-[11px] dark:text-stone-400">
                   Active Courses
                 </p>
               </div>
-              <div className="rounded-xl bg-stone-50 p-2.5 text-center sm:p-3 dark:bg-stone-950">
-                <p className="font-mono-code text-lg font-extrabold text-stone-900 tabular-nums sm:text-xl dark:text-stone-50">
+              <div className="bg-white px-2 py-2 text-center sm:px-3 sm:py-3 dark:bg-stone-900">
+                <p className="font-mono-code text-3xl font-extrabold text-stone-900 tabular-nums sm:text-4xl dark:text-stone-50">
                   {universitiesCount}
                 </p>
-                <p className="mt-0.5 text-[10px] font-medium text-stone-500 sm:text-[11px] dark:text-stone-400">
+                <p className="mt-1 text-[10px] font-medium text-stone-500 sm:text-[11px] dark:text-stone-400">
                   Universities
                 </p>
               </div>
-              <div className="rounded-xl bg-stone-50 p-2.5 text-center sm:p-3 dark:bg-stone-950">
-                <p className="font-mono-code text-lg font-extrabold text-stone-900 tabular-nums sm:text-xl dark:text-stone-50">
+              <div className="bg-white px-2 py-2 text-center sm:px-3 sm:py-3 dark:bg-stone-900">
+                <p className="font-mono-code text-3xl font-extrabold text-stone-900 tabular-nums sm:text-4xl dark:text-stone-50">
                   {streamsCount}
                 </p>
-                <p className="mt-0.5 text-[10px] font-medium text-stone-500 sm:text-[11px] dark:text-stone-400">
+                <p className="mt-1 text-[10px] font-medium text-stone-500 sm:text-[11px] dark:text-stone-400">
                   A/L Streams
                 </p>
               </div>
@@ -172,20 +172,20 @@ export default function LandingPage({
 
           {/* Card 2: 2024/2025 Cut-off Z-Scores */}
           <div className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-4 shadow-xs sm:rounded-3xl sm:p-6 dark:border-stone-800 dark:bg-stone-900">
-            <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
-              <div className="rounded-xl bg-stone-50 p-2.5 text-center sm:p-3 dark:bg-stone-950">
-                <p className="font-mono-code text-lg font-extrabold text-stone-900 tabular-nums sm:text-xl dark:text-stone-50">
+            <div className="grid grid-cols-2 divide-x divide-stone-100 dark:divide-stone-800">
+              <div className="bg-white px-2 py-2 text-center sm:px-3 sm:py-3 dark:bg-stone-900">
+                <p className="font-mono-code text-3xl font-extrabold text-stone-900 tabular-nums sm:text-4xl dark:text-stone-50">
                   {districtsCount}
                 </p>
-                <p className="mt-0.5 text-[10px] font-medium text-stone-500 sm:text-[11px] dark:text-stone-400">
+                <p className="mt-1 text-[10px] font-medium text-stone-500 sm:text-[11px] dark:text-stone-400">
                   Districts Covered
                 </p>
               </div>
-              <div className="rounded-xl bg-stone-50 p-2.5 text-center sm:p-3 dark:bg-stone-950">
-                <p className="font-mono-code text-lg font-extrabold text-stone-900 tabular-nums sm:text-xl dark:text-stone-50">
+              <div className="bg-white px-2 py-2 text-center sm:px-3 sm:py-3 dark:bg-stone-900">
+                <p className="font-mono-code whitespace-nowrap text-2xl font-extrabold text-stone-900 tabular-nums sm:text-4xl dark:text-stone-50">
                   Sec. {secCount}
                 </p>
-                <p className="mt-0.5 text-[10px] font-medium text-stone-500 sm:text-[11px] dark:text-stone-400">
+                <p className="mt-1 text-[10px] font-medium text-stone-500 sm:text-[11px] dark:text-stone-400">
                   After Re-Scrutiny
                 </p>
               </div>
