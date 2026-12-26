@@ -44,24 +44,28 @@ export default function FilterBar({
     {
       id: 'eligible',
       label: 'Eligible',
+      shortLabel: 'Eligible',
       count: hasZScore ? counts.eligible : null,
       dot: 'bg-emerald-500',
     },
     {
       id: 'borderline',
       label: 'Close / Borderline',
+      shortLabel: 'Borderline',
       count: hasZScore ? counts.borderline : null,
       dot: 'bg-amber-500',
     },
     {
       id: 'nqc',
       label: 'NQC in District',
+      shortLabel: 'NQC',
       count: counts.nqc,
       dot: 'bg-stone-400 dark:bg-stone-500',
     },
     {
       id: 'all',
       label: 'All Stream Courses',
+      shortLabel: 'All Courses',
       count: counts.all,
       dot: 'bg-red-700 dark:bg-red-400',
     },
@@ -79,9 +83,9 @@ export default function FilterBar({
   return (
     <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs dark:border-stone-800 dark:bg-stone-900">
       {/* Tier 1: Category Tabs & Layout Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/80 px-4 py-3 dark:border-stone-800">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-stone-200/80 px-3.5 py-3 sm:gap-3 sm:px-4 dark:border-stone-800">
         <div
-          className="inline-flex flex-wrap items-center gap-1 rounded-xl bg-stone-100 p-1 dark:bg-stone-950"
+          className="grid w-full grid-cols-2 gap-1 rounded-xl bg-stone-100 p-1 sm:inline-flex sm:w-auto sm:flex-wrap dark:bg-stone-950"
           role="tablist"
           aria-label="Result categories"
         >
@@ -94,20 +98,23 @@ export default function FilterBar({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => onTabChange(tab.id)}
-                className={`inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-sm ${
+                className={`inline-flex items-center justify-between gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold transition sm:justify-start sm:gap-2 sm:px-3 sm:py-1.5 sm:text-sm ${
                   isActive
                     ? 'bg-red-800 text-white shadow-xs dark:bg-red-700'
                     : 'text-stone-700 hover:bg-white/80 hover:text-stone-900 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-stone-100'
                 }`}
               >
-                <span
-                  aria-hidden="true"
-                  className={`h-2 w-2 shrink-0 rounded-full ${isActive ? 'bg-white/80' : tab.dot}`}
-                />
-                <span>{tab.label}</span>
+                <span className="inline-flex min-w-0 items-center gap-1.5 sm:gap-2">
+                  <span
+                    aria-hidden="true"
+                    className={`h-2 w-2 shrink-0 rounded-full ${isActive ? 'bg-white/80' : tab.dot}`}
+                  />
+                  <span className="truncate sm:hidden">{tab.shortLabel}</span>
+                  <span className="hidden sm:inline">{tab.label}</span>
+                </span>
                 {tab.count !== null && (
                   <span
-                    className={`inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-bold tabular-nums ${
+                    className={`inline-flex min-w-5 shrink-0 items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-bold tabular-nums ${
                       isActive
                         ? 'bg-white/20 text-white'
                         : 'bg-white text-stone-600 shadow-[0_0_0_1px_rgba(0,0,0,0.05)] dark:bg-stone-800 dark:text-stone-300 dark:shadow-none'
@@ -121,7 +128,7 @@ export default function FilterBar({
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:justify-end sm:gap-2.5">
           {/* Borderline margin selector */}
           {activeTab === 'borderline' && (
             <div className="flex items-center gap-1.5">
@@ -149,7 +156,7 @@ export default function FilterBar({
 
           {/* View mode segmented toggle */}
           <div
-            className="inline-flex shrink-0 items-center rounded-xl border border-stone-200 bg-stone-100 p-0.5 dark:border-stone-700 dark:bg-stone-950"
+            className="ml-auto inline-flex shrink-0 items-center rounded-xl border border-stone-200 bg-stone-100 p-0.5 dark:border-stone-700 dark:bg-stone-950"
             role="group"
             aria-label="View mode"
           >
@@ -165,7 +172,7 @@ export default function FilterBar({
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Cards</span>
+              <span>Cards</span>
             </button>
             <button
               type="button"
@@ -179,14 +186,14 @@ export default function FilterBar({
               }`}
             >
               <List className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Table</span>
+              <span>Table</span>
             </button>
           </div>
         </div>
       </div>
 
       {/* Tier 2: Labeled Search, University & Sort Controls */}
-      <div className="grid grid-cols-1 gap-3.5 px-4 py-3.5 md:grid-cols-12">
+      <div className="grid grid-cols-1 gap-3 px-3.5 py-3 sm:gap-3.5 sm:px-4 sm:py-3.5 md:grid-cols-12">
         <div className="md:col-span-5">
           <label
             htmlFor="filter-search"
@@ -202,7 +209,7 @@ export default function FilterBar({
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Course, uni, or Uni-Code..."
-              className="w-full rounded-xl border border-stone-200 bg-stone-50 py-2 pr-8 pl-9 text-sm text-stone-900 placeholder:text-stone-400 transition focus:border-red-700 focus:bg-white focus:ring-2 focus:ring-red-700/15 focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500 dark:focus:bg-stone-900"
+              className="w-full rounded-xl border border-stone-200 bg-stone-50 py-2.5 pr-8 pl-9 text-base text-stone-900 placeholder:text-stone-400 transition focus:border-red-700 focus:bg-white focus:ring-2 focus:ring-red-700/15 focus:outline-none sm:py-2 sm:text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500 dark:focus:bg-stone-900"
             />
             {searchQuery && (
               <button
@@ -230,7 +237,7 @@ export default function FilterBar({
               id="filter-university"
               value={universityFilter}
               onChange={(e) => onUniversityChange(e.target.value)}
-              className="select-clean w-full cursor-pointer appearance-none truncate rounded-xl border border-stone-200 bg-stone-50 py-2 pr-9 pl-9 text-sm font-medium text-stone-900 transition focus:border-red-700 focus:bg-white focus:ring-2 focus:ring-red-700/15 focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500 dark:focus:bg-stone-900"
+              className="select-clean w-full cursor-pointer appearance-none truncate rounded-xl border border-stone-200 bg-stone-50 py-2.5 pr-9 pl-9 text-base font-medium text-stone-900 transition focus:border-red-700 focus:bg-white focus:ring-2 focus:ring-red-700/15 focus:outline-none sm:py-2 sm:text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500 dark:focus:bg-stone-900"
             >
               <option value="">All Universities ({universities.length})</option>
               {universities.map((u) => (
@@ -256,7 +263,7 @@ export default function FilterBar({
               id="filter-sort"
               value={sortBy}
               onChange={(e) => onSortChange(e.target.value)}
-              className="select-clean w-full cursor-pointer appearance-none truncate rounded-xl border border-stone-200 bg-stone-50 py-2 pr-9 pl-9 text-sm font-medium text-stone-900 transition focus:border-red-700 focus:bg-white focus:ring-2 focus:ring-red-700/15 focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500 dark:focus:bg-stone-900"
+              className="select-clean w-full cursor-pointer appearance-none truncate rounded-xl border border-stone-200 bg-stone-50 py-2.5 pr-9 pl-9 text-base font-medium text-stone-900 transition focus:border-red-700 focus:bg-white focus:ring-2 focus:ring-red-700/15 focus:outline-none sm:py-2 sm:text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500 dark:focus:bg-stone-900"
             >
               <option value="cutoff-desc">Cutoff: High &rarr; Low</option>
               <option value="cutoff-asc">Cutoff: Low &rarr; High</option>
@@ -270,7 +277,7 @@ export default function FilterBar({
       </div>
 
       {/* Tier 3: Structured Quick Filters Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-stone-200/80 bg-stone-50/80 px-4 py-2.5 dark:border-stone-800 dark:bg-stone-950/60">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-stone-200/80 bg-stone-50/80 px-3.5 py-2.5 sm:gap-3 sm:px-4 dark:border-stone-800 dark:bg-stone-950/60">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           {/* Micro label */}
           <div className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-stone-500 uppercase dark:text-stone-400">
@@ -298,7 +305,7 @@ export default function FilterBar({
                     type="button"
                     aria-pressed={active}
                     onClick={() => onSetAptitudeMode(opt.id)}
-                    className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
+                    className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition sm:py-1 ${
                       active
                         ? 'bg-red-800 text-white shadow-xs dark:bg-red-700'
                         : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100'
@@ -319,7 +326,7 @@ export default function FilterBar({
               type="button"
               aria-pressed={flags.allIslandOnly}
               onClick={() => onToggleFlag('allIslandOnly')}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition sm:py-1 ${
                 flags.allIslandOnly
                   ? 'border-red-700 bg-red-50 text-red-900 shadow-xs dark:border-red-500 dark:bg-red-950/60 dark:text-red-200'
                   : 'border-stone-200 bg-white text-stone-600 hover:border-stone-300 hover:bg-stone-100/70 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-200'
@@ -333,7 +340,7 @@ export default function FilterBar({
               type="button"
               aria-pressed={flags.multiStreamOnly}
               onClick={() => onToggleFlag('multiStreamOnly')}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition sm:py-1 ${
                 flags.multiStreamOnly
                   ? 'border-red-700 bg-red-50 text-red-900 shadow-xs dark:border-red-500 dark:bg-red-950/60 dark:text-red-200'
                   : 'border-stone-200 bg-white text-stone-600 hover:border-stone-300 hover:bg-stone-100/70 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-200'

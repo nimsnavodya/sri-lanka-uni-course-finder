@@ -59,24 +59,24 @@ export default function SearchForm({
   }, [stream, subjectSearch, activeBasket]);
 
   return (
-    <section className="rounded-3xl border border-stone-200/90 bg-white p-5 shadow-sm sm:p-6 dark:border-stone-800 dark:bg-stone-900">
-      <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
+    <section className="rounded-2xl border border-stone-200/90 bg-white p-4 shadow-sm sm:rounded-3xl sm:p-6 dark:border-stone-800 dark:bg-stone-900">
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-3 sm:mb-5">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-red-800 dark:bg-red-950/60 dark:text-red-300">
             <Sparkles className="h-3 w-3" />
             Academic Year 2025/2026 Guide
           </span>
-          <h2 className="mt-2 text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl dark:text-stone-50">
+          <h2 className="mt-2 text-lg font-extrabold tracking-tight text-stone-900 sm:text-2xl dark:text-stone-50">
             Check which State University courses match your Z-score
           </h2>
-          <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
+          <p className="mt-1 text-xs text-stone-500 sm:text-sm dark:text-stone-400">
             Select your district, A/L stream, optional 3 subjects, and Z-score to filter accurately by UGC rules.
           </p>
         </div>
       </div>
 
       {/* Primary Inputs: District + Z-Score */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+      <div className="grid grid-cols-1 gap-3.5 sm:gap-4 md:grid-cols-12">
         <div className="md:col-span-6">
           <label
             htmlFor="district-select"
@@ -85,18 +85,21 @@ export default function SearchForm({
             <MapPin className="h-3.5 w-3.5 text-red-800 dark:text-red-400" />
             District
           </label>
-          <select
-            id="district-select"
-            value={district}
-            onChange={(e) => onDistrictChange(e.target.value)}
-            className="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm font-semibold text-stone-900 shadow-xs transition focus:border-red-800 focus:bg-white focus:ring-2 focus:ring-red-800/15 focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500 dark:focus:bg-stone-900"
-          >
-            {districts.map((d) => (
-              <option key={d} value={d}>
-                {d}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <select
+              id="district-select"
+              value={district}
+              onChange={(e) => onDistrictChange(e.target.value)}
+              className="select-clean w-full cursor-pointer appearance-none rounded-xl border border-stone-300 bg-stone-50 py-2.5 pr-10 pl-3.5 text-base font-semibold text-stone-900 shadow-xs transition focus:border-red-800 focus:bg-white focus:ring-2 focus:ring-red-800/15 focus:outline-none sm:text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500 dark:focus:bg-stone-900"
+            >
+              {districts.map((d) => (
+                <option key={d} value={d}>
+                  {d}
+                </option>
+              ))}
+            </select>
+            <ChevronDown className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-stone-400" />
+          </div>
         </div>
 
         <div className="md:col-span-6">
@@ -110,13 +113,14 @@ export default function SearchForm({
             <input
               id="zscore-input"
               type="number"
+              inputMode="decimal"
               step="0.0001"
               min="-3.0000"
               max="4.0000"
               value={zScoreInput}
               onChange={(e) => onZScoreChange(e.target.value)}
               placeholder="e.g. 1.6524 or -0.2500"
-              className={`font-mono-code w-full rounded-xl border px-3.5 py-2.5 pr-20 text-sm font-semibold shadow-xs transition focus:bg-white focus:ring-2 focus:outline-none dark:bg-stone-950 dark:text-stone-100 ${
+              className={`font-mono-code w-full rounded-xl border px-3.5 py-2.5 pr-20 text-base font-semibold shadow-xs transition focus:bg-white focus:ring-2 focus:outline-none sm:text-sm dark:bg-stone-950 dark:text-stone-100 ${
                 zScoreError
                   ? 'border-red-500 bg-red-50 text-red-900 focus:border-red-600 focus:ring-red-500/20 dark:bg-red-950/30 dark:text-red-200 dark:focus:bg-red-950/50'
                   : 'border-stone-300 bg-stone-50 text-stone-900 focus:border-red-800 focus:ring-red-800/15 dark:border-stone-700 dark:focus:border-red-500 dark:focus:bg-stone-900'
@@ -155,7 +159,7 @@ export default function SearchForm({
                   setSubjectSearch('');
                   setActiveBasket('all');
                 }}
-                className={`flex flex-col items-start rounded-xl border p-3 text-left transition ${
+                className={`flex min-h-[54px] flex-col items-start justify-center rounded-xl border p-2.5 text-left transition sm:p-3 ${
                   active
                     ? 'border-red-800 bg-red-800 text-white shadow-sm dark:border-red-600 dark:bg-red-700'
                     : 'border-stone-200 bg-stone-50 text-stone-800 hover:border-red-300 hover:bg-red-50/60 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-200 dark:hover:border-red-700/60 dark:hover:bg-stone-800'
@@ -176,7 +180,7 @@ export default function SearchForm({
       </div>
 
       {/* Subject Combination Panel */}
-      <div className="mt-5 rounded-2xl border border-stone-200/80 bg-stone-50/80 p-4 dark:border-stone-800 dark:bg-stone-950/60">
+      <div className="mt-4 rounded-2xl border border-stone-200/80 bg-stone-50/80 p-3.5 sm:mt-5 sm:p-4 dark:border-stone-800 dark:bg-stone-950/60">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="text-xs font-bold tracking-wide text-stone-700 uppercase dark:text-stone-300">
@@ -216,7 +220,7 @@ export default function SearchForm({
                 key={preset.label}
                 type="button"
                 onClick={() => (active ? onSubjectsChange([]) : applyPreset(preset.subjects))}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-semibold transition sm:py-1.5 ${
                   active
                     ? 'border-red-800 bg-red-800 text-white shadow-xs dark:border-red-600 dark:bg-red-700'
                     : 'border-stone-200 bg-white text-stone-700 hover:border-red-300 hover:bg-red-50 hover:text-red-900 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300 dark:hover:border-red-700 dark:hover:bg-red-950/40'
@@ -288,11 +292,11 @@ export default function SearchForm({
                   value={subjectSearch}
                   onChange={(e) => setSubjectSearch(e.target.value)}
                   placeholder="Search subjects..."
-                  className="w-full rounded-lg border border-stone-200 bg-stone-50 py-1.5 pr-3 pl-8 text-xs text-stone-900 focus:border-red-700 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:bg-stone-900"
+                  className="w-full rounded-lg border border-stone-200 bg-stone-50 py-2 pr-3 pl-8 text-base text-stone-900 focus:border-red-700 focus:bg-white focus:outline-none sm:py-1.5 sm:text-xs dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:bg-stone-900"
                 />
               </div>
               {stream === 'Arts' && (
-                <div className="flex flex-wrap gap-1">
+                <div className="no-scrollbar flex w-full gap-1.5 overflow-x-auto pb-1 sm:w-auto sm:flex-wrap sm:pb-0">
                   {[
                     { id: 'all', label: 'All Baskets' },
                     { id: 'basket1', label: 'B1: Social' },
@@ -304,7 +308,7 @@ export default function SearchForm({
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveBasket(tab.id)}
-                      className={`rounded-md px-2 py-1 text-[11px] font-semibold transition ${
+                      className={`shrink-0 rounded-md px-2.5 py-1.5 text-[11px] font-semibold transition sm:px-2 sm:py-1 ${
                         activeBasket === tab.id
                           ? 'bg-red-800 text-white dark:bg-red-700'
                           : 'bg-stone-100 text-stone-600 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300'
@@ -333,7 +337,7 @@ export default function SearchForm({
                           type="button"
                           disabled={disabled}
                           onClick={() => toggleSubject(subj)}
-                          className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+                          className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition sm:px-2.5 sm:py-1 ${
                             picked
                               ? 'border-emerald-600 bg-emerald-600 text-white'
                               : disabled

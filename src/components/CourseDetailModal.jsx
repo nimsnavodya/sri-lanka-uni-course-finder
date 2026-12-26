@@ -17,7 +17,7 @@ export default function CourseDetailModal({
   const hasZ = typeof zScore === 'number' && Number.isFinite(zScore);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4">
       <div
         className="fixed inset-0 bg-stone-950/60 backdrop-blur-[2px]"
         onClick={onClose}
@@ -27,10 +27,16 @@ export default function CourseDetailModal({
         role="dialog"
         aria-modal="true"
         aria-label={course.courseName}
-        className="relative z-10 flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-2xl dark:border-stone-800 dark:bg-stone-900"
+        className="relative z-10 flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl border border-stone-200 bg-white shadow-2xl sm:max-h-[90vh] sm:rounded-3xl dark:border-stone-800 dark:bg-stone-900"
       >
+        <div
+          className="flex justify-center bg-stone-50 pt-2.5 sm:hidden dark:bg-stone-950"
+          aria-hidden="true"
+        >
+          <span className="h-1.5 w-10 rounded-full bg-stone-300 dark:bg-stone-700" />
+        </div>
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-stone-200 bg-stone-50 px-6 py-4 dark:border-stone-800 dark:bg-stone-950">
+        <div className="flex items-start justify-between gap-3 border-b border-stone-200 bg-stone-50 px-4 py-3 sm:gap-4 sm:px-6 sm:py-4 dark:border-stone-800 dark:bg-stone-950">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono-code rounded-lg bg-red-800 px-2 py-0.5 text-xs font-bold text-white dark:bg-red-700">
@@ -69,7 +75,7 @@ export default function CourseDetailModal({
         </div>
 
         {/* Body */}
-        <div className="flex-1 space-y-5 overflow-y-auto px-6 py-5">
+        <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4 sm:space-y-5 sm:px-6 sm:py-5">
           {/* Quick Metadata Grid */}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="rounded-xl border border-stone-200 bg-stone-50 p-3 dark:border-stone-800 dark:bg-stone-950">
@@ -226,7 +232,7 @@ export default function CourseDetailModal({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between gap-3 border-t border-stone-200 bg-stone-50 px-6 py-3.5 dark:border-stone-800 dark:bg-stone-950">
+        <div className="flex items-center justify-between gap-3 border-t border-stone-200 bg-stone-50 px-4 py-3.5 pb-5 sm:px-6 sm:py-3.5 dark:border-stone-800 dark:bg-stone-950">
           <button
             type="button"
             onClick={() => onToggleSave(course.id)}

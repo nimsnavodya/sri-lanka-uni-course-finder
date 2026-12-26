@@ -42,32 +42,32 @@ export default function StatsSummary({ stats, hasZScore }) {
   ];
 
   return (
-    <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <section className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
       {cards.map((card) => {
         const Icon = card.icon;
         return (
           <div
             key={card.label}
-            className={`rounded-2xl border bg-white p-4 shadow-xs transition dark:bg-stone-900 ${card.border}`}
+            className={`rounded-2xl border bg-white p-3 shadow-xs transition sm:p-4 dark:bg-stone-900 ${card.border}`}
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-xs font-semibold tracking-wide text-stone-500 uppercase dark:text-stone-400">
+                <p className="text-[10px] font-semibold leading-tight tracking-wide text-stone-500 uppercase sm:text-xs dark:text-stone-400">
                   {card.label}
                 </p>
                 <p
-                  className={`mt-1.5 text-2xl font-extrabold text-stone-900 tabular-nums dark:text-stone-50 ${
-                    card.mono ? 'font-mono-code text-xl' : ''
+                  className={`mt-1 font-extrabold text-stone-900 tabular-nums sm:mt-1.5 dark:text-stone-50 ${
+                    card.mono ? 'font-mono-code text-lg sm:text-xl' : 'text-xl sm:text-2xl'
                   }`}
                 >
                   {card.value}
                 </p>
               </div>
-              <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${card.bg}`}>
-                <Icon className={`h-5 w-5 ${card.accent}`} />
+              <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl sm:h-9 sm:w-9 ${card.bg}`}>
+                <Icon className={`h-4 w-4 sm:h-5 sm:w-5 ${card.accent}`} />
               </div>
             </div>
-            <p className="mt-2 truncate text-xs text-stone-500 dark:text-stone-400" title={String(card.sub)}>
+            <p className="mt-1.5 truncate text-[11px] text-stone-500 sm:mt-2 sm:text-xs dark:text-stone-400" title={String(card.sub)}>
               {card.sub}
             </p>
           </div>

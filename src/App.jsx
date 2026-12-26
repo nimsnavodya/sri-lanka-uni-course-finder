@@ -259,7 +259,7 @@ export default function App() {
         onGoHome={goToLanding}
       />
 
-      <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-7xl space-y-4 px-3.5 py-4 sm:space-y-6 sm:px-6 sm:py-6 lg:px-8">
         <SearchForm
           districts={districts}
           district={district}
@@ -377,7 +377,97 @@ export default function App() {
           </div>
         ) : (
           <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs dark:border-stone-800 dark:bg-stone-900">
-            <div className="overflow-x-auto">
+            {/* Mobile Compact List (zero horizontal scroll) */}
+            <ul className="divide-y divide-stone-100 md:hidden dark:divide-stone-800">
+              {displayedCourses.map((course) => (
+                <li
+                  key={course.id}
+                  onClick={() => setSelectedCourse(course)}
+                  className="flex cursor-pointer items-start justify-between gap-3 px-3.5 py-3 transition active:bg-red-50/60 dark:active:bg-stone-800/70"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-mono-code rounded-md bg-stone-100 px-1.5 py-0.5 text-[11px] font-bold text-stone-800 dark:bg-stone-800 dark:text-stone-200">
+                        {course.uniCode}
+                      </span>
+                      {course.isAllIsland && (
+                        <span className="rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] font-bold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                          All-Island *
+                        </span>
+                      )}
+                      {course.hasAptitudeTest && (
+                        <span className="rounded bg-purple-50 px-1.5 py-0.5 text-[10px] font-bold text-purple-700 dark:bg-purple-950/60 dark:text-purple-300">
+                          Aptitude #
+                        </span>
+                      )}
+                      {course.olRequirements && (
+                        <span className="rounded bg-orange-50 px-1.5 py-0.5 text-[10px] font-bold text-orange-700 dark:bg-orange-950/60 dark:text-orange-300">
+                          O/L
+                        </span>
+                      )}
+                      {course.isMultiStream && (
+                        <span className="rounded bg-sky-50 px-1.5 py-0.5 text-[10px] font-bold text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
+                          Multi
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1.5 text-sm font-bold leading-snug text-stone-900 dark:text-stone-100">
+                      {course.courseName}
+                    </p>
+                    <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
+                      {course.university}
+                    </p>
+                  </div>
+
+                  <div className="flex shrink-0 flex-col items-end gap-1">
+                    <span
+                      className={`font-mono-code text-base font-extrabold leading-tight ${
+                        course.isNqc
+                          ? 'text-stone-400'
+                          : course.status === 'eligible'
+                            ? 'text-emerald-700 dark:text-emerald-400'
+                            : course.status === 'borderline'
+                              ? 'text-amber-700 dark:text-amber-400'
+                              : 'text-stone-900 dark:text-stone-100'
+                      }`}
+                    >
+                      {course.isNqc ? 'NQC' : course.cutoff.toFixed(4)}
+                    </span>
+                    {hasZScore && !course.isNqc && (
+                      <span
+                        className={`font-mono-code rounded px-1.5 py-0.5 text-[11px] font-bold ${
+                          course.status === 'eligible'
+                            ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400'
+                            : course.status === 'borderline'
+                              ? 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400'
+                              : 'bg-stone-100 text-stone-500 dark:bg-stone-800 dark:text-stone-400'
+                        }`}
+                      >
+                        {formatMargin(course.margin)}
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleSave(course.id);
+                      }}
+                      aria-label={shortlistIds.includes(course.id) ? 'Remove from list' : 'Save to list'}
+                      className={`mt-0.5 rounded-lg p-1.5 transition ${
+                        shortlistIds.includes(course.id)
+                          ? 'bg-red-50 text-red-800 dark:bg-red-950/60 dark:text-red-400'
+                          : 'text-stone-400 hover:bg-stone-100 hover:text-stone-700 dark:hover:bg-stone-800 dark:hover:text-stone-200'
+                      }`}
+                    >
+                      <Bookmark className={`h-4 w-4 ${shortlistIds.includes(course.id) ? 'fill-current' : ''}`} />
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            {/* Desktop Table */}
+            <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-left text-xs sm:text-sm">
                 <thead className="border-b border-stone-200 bg-stone-50 text-[11px] font-bold tracking-wide text-stone-600 uppercase dark:border-stone-800 dark:bg-stone-950 dark:text-stone-400">
                   <tr>
