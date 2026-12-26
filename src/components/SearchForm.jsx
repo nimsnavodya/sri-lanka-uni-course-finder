@@ -180,9 +180,9 @@ export default function SearchForm({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="text-xs font-bold tracking-wide text-stone-700 uppercase dark:text-stone-300">
-              A/L Subject Combination{' '}
-              <span className="font-normal text-stone-500 normal-case dark:text-stone-400">
-                (recommended for accurate filtering — e.g. Maths+ICT, Bio+Agri, Arts)
+              A/L Subject Combination
+              <span className="mt-0.5 block font-normal text-stone-500 normal-case dark:text-stone-400">
+                (recommended for accurate filtering &mdash; e.g. Maths+ICT, Bio+Agri, Arts)
               </span>
             </p>
           </div>
