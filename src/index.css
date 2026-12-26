@@ -16,6 +16,22 @@
   font-variant-numeric: tabular-nums;
 }
 
+select.select-clean {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  background-image: none !important;
+}
+
+select.select-clean::-ms-expand {
+  display: none;
+}
+
+select.select-clean::picker-icon {
+  display: none !important;
+  content: none !important;
+}
+
 @media print {
   .no-print {
     display: none !important;

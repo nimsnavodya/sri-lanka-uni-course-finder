@@ -184,6 +184,25 @@ export default function App() {
     });
   };
 
+  const handleSetAptitudeMode = (mode) => {
+    setFlags((prev) => ({
+      ...prev,
+      aptitudeOnly: mode === 'only',
+      hideAptitude: mode === 'hide',
+    }));
+  };
+
+  const handleResetFilters = () => {
+    setSearchQuery('');
+    setUniversityFilter('');
+    setFlags({
+      allIslandOnly: false,
+      aptitudeOnly: false,
+      hideAptitude: false,
+      multiStreamOnly: false,
+    });
+  };
+
   return (
     <div className="min-h-screen bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
       <Header
@@ -237,6 +256,8 @@ export default function App() {
           universities={universities}
           flags={flags}
           onToggleFlag={handleToggleFlag}
+          onSetAptitudeMode={handleSetAptitudeMode}
+          onResetFilters={handleResetFilters}
           sortBy={sortBy}
           onSortChange={setSortBy}
           viewMode={viewMode}
