@@ -431,7 +431,10 @@ export default function App() {
                   className="flex cursor-pointer items-start justify-between gap-3 px-3.5 py-3 transition active:bg-red-50/60 dark:active:bg-stone-800/70"
                 >
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-1.5">
+                    <p className="text-sm font-bold leading-snug text-stone-900 dark:text-stone-100">
+                      {course.courseName}
+                    </p>
+                    <div className="mt-1 flex flex-wrap items-center gap-1.5">
                       <span className="font-mono-code rounded-md bg-stone-100 px-1.5 py-0.5 text-[11px] font-bold text-stone-800 dark:bg-stone-800 dark:text-stone-200">
                         {course.uniCode}
                       </span>
@@ -456,10 +459,7 @@ export default function App() {
                         </span>
                       )}
                     </div>
-                    <p className="mt-1.5 text-sm font-bold leading-snug text-stone-900 dark:text-stone-100">
-                      {course.courseName}
-                    </p>
-                    <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
+                    <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
                       {course.university}
                     </p>
                   </div>
