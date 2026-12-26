@@ -371,6 +371,27 @@ export function matchCourses({
   zScore,
   borderlineMargin = 0.1,
 }) {
+  if (!district || !stream) {
+    return {
+      all: [],
+      eligible: [],
+      borderline: [],
+      nqc: [],
+      other: [],
+      stats: {
+        totalStreamCourses: 0,
+        eligibleCount: 0,
+        borderlineCount: 0,
+        nqcCount: 0,
+        borderlineMargin,
+        eligibleUniversityCount: 0,
+        streamUniversityCount: 0,
+        highestCutoff: null,
+        highestCourseName: null,
+      },
+    };
+  }
+
   const hasZScore = typeof zScore === 'number' && Number.isFinite(zScore);
 
   const streamCourses = [];

@@ -83,10 +83,13 @@ export default function SearchForm({
               id="district-select"
               value={district}
               onChange={(e) => onDistrictChange(e.target.value)}
-              className="select-clean w-full cursor-pointer appearance-none rounded-xl border border-stone-300 bg-stone-50 py-2.5 pr-10 pl-3.5 text-base font-semibold text-stone-900 shadow-xs transition focus:border-red-800 focus:bg-white focus:ring-2 focus:ring-red-800/15 focus:outline-none sm:text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-red-500 dark:focus:bg-stone-900"
+              className={`select-clean w-full cursor-pointer appearance-none rounded-xl border border-stone-300 bg-stone-50 py-2.5 pr-10 pl-3.5 text-base font-semibold shadow-xs transition focus:border-red-800 focus:bg-white focus:ring-2 focus:ring-red-800/15 focus:outline-none sm:text-sm dark:border-stone-700 dark:bg-stone-950 dark:focus:border-red-500 dark:focus:bg-stone-900 ${
+                district ? 'text-stone-900 dark:text-stone-100' : 'text-stone-400 dark:text-stone-500'
+              }`}
             >
+              <option value="">Select your district...</option>
               {districts.map((d) => (
-                <option key={d} value={d}>
+                <option key={d} value={d} className="text-stone-900 dark:text-stone-100">
                   {d}
                 </option>
               ))}
@@ -174,6 +177,12 @@ export default function SearchForm({
 
       {/* Subject Combination Panel */}
       <div className="mt-4 rounded-2xl border border-stone-200/80 bg-stone-50/80 p-3.5 sm:mt-5 sm:p-4 dark:border-stone-800 dark:bg-stone-950/60">
+        {!stream ? (
+          <p className="text-center text-xs text-stone-500 sm:text-sm dark:text-stone-400">
+            Select a subject stream above to choose your A/L subject combination.
+          </p>
+        ) : (
+          <>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="text-xs font-bold tracking-wide text-stone-700 uppercase dark:text-stone-300">
@@ -350,6 +359,8 @@ export default function SearchForm({
               )}
             </div>
           </div>
+        )}
+          </>
         )}
       </div>
     </section>

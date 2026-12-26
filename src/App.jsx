@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertCircle, Bookmark, ChevronDown, ChevronUp, Info } from 'lucide-react';
+import { AlertCircle, Bookmark, CheckCircle2, ChevronDown, ChevronUp, Info } from 'lucide-react';
 import handbookData from './data/handbookData.json';
 import { matchCourses } from './utils/matcher.js';
 import Header from './components/Header.jsx';
@@ -67,14 +67,10 @@ export default function App() {
     }
   });
 
-  const [district, setDistrict] = useState('Colombo');
-  const [stream, setStream] = useState('Physical Science');
-  const [selectedSubjects, setSelectedSubjects] = useState([
-    'Combined Mathematics',
-    'Physics',
-    'Chemistry',
-  ]);
-  const [zScoreInput, setZScoreInput] = useState('1.6500');
+  const [district, setDistrict] = useState('');
+  const [stream, setStream] = useState('');
+  const [selectedSubjects, setSelectedSubjects] = useState([]);
+  const [zScoreInput, setZScoreInput] = useState('');
 
   const [activeTab, setActiveTab] = useState('eligible');
   const [borderlineMargin, setBorderlineMargin] = useState(0.1);
@@ -120,6 +116,7 @@ export default function App() {
   }, [zScoreInput]);
 
   const hasZScore = parsedZScore !== null;
+  const hasSelection = Boolean(district && stream);
 
   const matched = useMemo(
     () =>
@@ -282,6 +279,54 @@ export default function App() {
           </p>
         </div>
 
+        {!hasSelection ? (
+          <section className="rounded-3xl border border-dashed border-stone-300 bg-white px-5 py-10 text-center shadow-xs sm:px-8 sm:py-12 dark:border-stone-700 dark:bg-stone-900">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-red-800 dark:bg-red-950/60 dark:text-red-400">
+              <Info className="h-6 w-6" />
+            </div>
+            <h3 className="mt-3 text-base font-extrabold text-stone-900 sm:text-lg dark:text-stone-50">
+              Select your details to see matching courses
+            </h3>
+            <p className="mx-auto mt-1 max-w-md text-xs text-stone-500 sm:text-sm dark:text-stone-400">
+              Choose your district and A/L subject stream above to view courses and 2024/2025 cut-off Z-scores.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${
+                  district
+                    ? 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
+                    : 'border-stone-200 bg-stone-50 text-stone-600 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-400'
+                }`}
+              >
+                {district ? <CheckCircle2 className="h-3.5 w-3.5" /> : null}
+                {district ? `District: ${district}` : '1. Select your District'}
+              </span>
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${
+                  stream
+                    ? 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
+                    : 'border-stone-200 bg-stone-50 text-stone-600 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-400'
+                }`}
+              >
+                {stream ? <CheckCircle2 className="h-3.5 w-3.5" /> : null}
+                {stream ? `Stream: ${stream}` : '2. Choose your Subject Stream'}
+              </span>
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${
+                  hasZScore
+                    ? 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
+                    : 'border-stone-200 bg-stone-50 text-stone-600 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-400'
+                }`}
+              >
+                {hasZScore ? <CheckCircle2 className="h-3.5 w-3.5" /> : null}
+                {hasZScore
+                  ? `Z-Score: ${parsedZScore.toFixed(4)}`
+                  : '3. Enter your Z-Score (optional to browse cutoffs)'}
+              </span>
+            </div>
+          </section>
+        ) : (
+          <>
         <StatsSummary stats={matched.stats} hasZScore={hasZScore} />
 
         <FilterBar
@@ -570,6 +615,8 @@ export default function App() {
               </table>
             </div>
           </div>
+        )}
+          </>
         )}
 
         {/* Suspended GWUIM courses note */}

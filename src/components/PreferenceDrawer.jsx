@@ -74,7 +74,8 @@ export default function PreferenceDrawer({
                 My Preference List
               </h2>
               <p className="text-xs text-stone-500 dark:text-stone-400">
-                {shortlist.length} saved {shortlist.length === 1 ? 'course' : 'courses'} &bull; {district}
+                {shortlist.length} saved {shortlist.length === 1 ? 'course' : 'courses'}
+                {district ? ` • ${district}` : ''}
                 {stream ? ` • ${stream}` : ''}
               </p>
             </div>
@@ -105,7 +106,7 @@ export default function PreferenceDrawer({
           ) : (
             <ol className="space-y-2.5">
               {shortlist.map((course, idx) => {
-                const cutoff = course.cutoffs[district];
+                const cutoff = district ? course.cutoffs[district] : undefined;
                 return (
                   <li
                     key={course.id}
@@ -132,7 +133,12 @@ export default function PreferenceDrawer({
                             {course.uniCode}
                           </span>
                           <span className="font-mono-code text-stone-600 dark:text-stone-400">
-                            Cutoff: {cutoff === 'NQC' ? 'NQC' : cutoff.toFixed(4)}
+                            Cutoff:{' '}
+                            {cutoff === undefined
+                              ? 'Select district'
+                              : cutoff === 'NQC'
+                                ? 'NQC'
+                                : cutoff.toFixed(4)}
                           </span>
                         </div>
                       </div>

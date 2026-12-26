@@ -13,7 +13,7 @@ export default function CourseDetailModal({
   if (!course) return null;
 
   const rule = getCourseRule(course.courseCode);
-  const currentCutoff = course.cutoffs[selectedDistrict];
+  const currentCutoff = selectedDistrict ? course.cutoffs[selectedDistrict] : null;
   const hasZ = typeof zScore === 'number' && Number.isFinite(zScore);
 
   return (
@@ -104,10 +104,14 @@ export default function CourseDetailModal({
             </div>
             <div className="rounded-xl border border-red-200 bg-red-50/70 p-3 dark:border-red-900/60 dark:bg-red-950/40">
               <p className="flex items-center gap-1 text-[10px] font-bold text-red-800 uppercase dark:text-red-300">
-                <MapPin className="h-3 w-3" /> {selectedDistrict} Cutoff
+                <MapPin className="h-3 w-3" /> {selectedDistrict || 'District'} Cutoff
               </p>
               <p className="font-mono-code mt-1 text-sm font-extrabold text-red-900 dark:text-red-200">
-                {currentCutoff === 'NQC' ? 'NQC' : currentCutoff.toFixed(4)}
+                {currentCutoff === null || currentCutoff === undefined
+                  ? '—'
+                  : currentCutoff === 'NQC'
+                    ? 'NQC'
+                    : currentCutoff.toFixed(4)}
               </p>
             </div>
           </div>

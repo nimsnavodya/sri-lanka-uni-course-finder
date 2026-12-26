@@ -205,4 +205,22 @@ describe('UGC Course Matcher', () => {
     expect(bstCodes.has('104')).toBe(false); // Missing ICT
     expect(bstCodes.has('102')).toBe(false); // ET
   });
+
+  it('returns empty results and zeroed stats when district or stream is not selected', () => {
+    const empty = matchCourses({
+      courses,
+      district: '',
+      stream: '',
+      selectedSubjects: [],
+      zScore: null,
+    });
+    expect(empty.all).toEqual([]);
+    expect(empty.eligible).toEqual([]);
+    expect(empty.borderline).toEqual([]);
+    expect(empty.nqc).toEqual([]);
+    expect(empty.other).toEqual([]);
+    expect(empty.stats.totalStreamCourses).toBe(0);
+    expect(empty.stats.eligibleCount).toBe(0);
+    expect(empty.stats.highestCutoff).toBeNull();
+  });
 });
