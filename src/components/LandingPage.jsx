@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   BarChart3,
@@ -7,6 +8,53 @@ import {
   Sun,
 } from 'lucide-react';
 
+let hasPlayedInitialCount = false;
+
+function useCountUp(target, durationMs = 2000) {
+  const [value, setValue] = useState(() => (hasPlayedInitialCount ? target : 0));
+
+  useEffect(() => {
+    if (hasPlayedInitialCount) {
+      setValue(target);
+      return undefined;
+    }
+
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setValue(target);
+      hasPlayedInitialCount = true;
+      return undefined;
+    }
+
+    let rafId = null;
+    const startTime = performance.now();
+
+    const tick = (now) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / durationMs, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setValue(Math.round(target * eased));
+
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        setValue(target);
+        hasPlayedInitialCount = true;
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
+  }, [target, durationMs]);
+
+  return value;
+}
+
 export default function LandingPage({
   metadata,
   totalUniversities,
@@ -14,6 +62,12 @@ export default function LandingPage({
   onToggleDark,
   onContinue,
 }) {
+  const coursesCount = useCountUp(metadata.totalCourses, 2000);
+  const universitiesCount = useCountUp(totalUniversities, 2000);
+  const streamsCount = useCountUp(6, 2000);
+  const districtsCount = useCountUp(metadata.totalDistricts, 2000);
+  const secCount = useCountUp(9, 2000);
+
   return (
     <div className="flex min-h-screen flex-col bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100">
       {/* Minimal Top Header */}
@@ -78,20 +132,11 @@ export default function LandingPage({
         {/* Two Data Highlight Cards */}
         <section className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
           {/* Card 1: 2025/2026 Handbook */}
-          <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-xs dark:border-stone-800 dark:bg-stone-900">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-red-50 text-red-800 dark:bg-red-950/60 dark:text-red-400">
-                <BookOpen className="h-5 w-5" />
-              </div>
-              <h2 className="text-lg font-extrabold text-stone-900 dark:text-stone-50">
-                2025/2026 UGC Student Handbook
-              </h2>
-            </div>
-
-            <div className="mt-5 grid grid-cols-3 gap-2.5">
+          <div className="flex flex-col justify-between rounded-3xl border border-stone-200 bg-white p-6 shadow-xs dark:border-stone-800 dark:bg-stone-900">
+            <div className="grid grid-cols-3 gap-2.5">
               <div className="rounded-xl bg-stone-50 p-3 text-center dark:bg-stone-950">
                 <p className="font-mono-code text-xl font-extrabold text-stone-900 tabular-nums dark:text-stone-50">
-                  {metadata.totalCourses}
+                  {coursesCount}
                 </p>
                 <p className="mt-0.5 text-[11px] font-medium text-stone-500 dark:text-stone-400">
                   Active Courses
@@ -99,7 +144,7 @@ export default function LandingPage({
               </div>
               <div className="rounded-xl bg-stone-50 p-3 text-center dark:bg-stone-950">
                 <p className="font-mono-code text-xl font-extrabold text-stone-900 tabular-nums dark:text-stone-50">
-                  {totalUniversities}
+                  {universitiesCount}
                 </p>
                 <p className="mt-0.5 text-[11px] font-medium text-stone-500 dark:text-stone-400">
                   Universities
@@ -107,30 +152,30 @@ export default function LandingPage({
               </div>
               <div className="rounded-xl bg-stone-50 p-3 text-center dark:bg-stone-950">
                 <p className="font-mono-code text-xl font-extrabold text-stone-900 tabular-nums dark:text-stone-50">
-                  6
+                  {streamsCount}
                 </p>
                 <p className="mt-0.5 text-[11px] font-medium text-stone-500 dark:text-stone-400">
                   A/L Streams
                 </p>
               </div>
             </div>
+
+            <div className="mt-5 flex items-center gap-3 border-t border-stone-100 pt-4 dark:border-stone-800">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-red-50 text-red-800 dark:bg-red-950/60 dark:text-red-400">
+                <BookOpen className="h-5 w-5" />
+              </div>
+              <h2 className="text-lg font-extrabold text-stone-900 dark:text-stone-50">
+                2025/2026 UGC Student Handbook
+              </h2>
+            </div>
           </div>
 
           {/* Card 2: 2024/2025 Cut-off Z-Scores */}
-          <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-xs dark:border-stone-800 dark:bg-stone-900">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400">
-                <BarChart3 className="h-5 w-5" />
-              </div>
-              <h2 className="text-lg font-extrabold text-stone-900 dark:text-stone-50">
-                2024/2025 Cut-Off Z-Scores
-              </h2>
-            </div>
-
-            <div className="mt-5 grid grid-cols-2 gap-2.5">
+          <div className="flex flex-col justify-between rounded-3xl border border-stone-200 bg-white p-6 shadow-xs dark:border-stone-800 dark:bg-stone-900">
+            <div className="grid grid-cols-2 gap-2.5">
               <div className="rounded-xl bg-stone-50 p-3 text-center dark:bg-stone-950">
                 <p className="font-mono-code text-xl font-extrabold text-stone-900 tabular-nums dark:text-stone-50">
-                  {metadata.totalDistricts}
+                  {districtsCount}
                 </p>
                 <p className="mt-0.5 text-[11px] font-medium text-stone-500 dark:text-stone-400">
                   Districts Covered
@@ -138,12 +183,21 @@ export default function LandingPage({
               </div>
               <div className="rounded-xl bg-stone-50 p-3 text-center dark:bg-stone-950">
                 <p className="font-mono-code text-xl font-extrabold text-stone-900 tabular-nums dark:text-stone-50">
-                  Sec. 9
+                  Sec. {secCount}
                 </p>
                 <p className="mt-0.5 text-[11px] font-medium text-stone-500 dark:text-stone-400">
                   After Re-Scrutiny
                 </p>
               </div>
+            </div>
+
+            <div className="mt-5 flex items-center gap-3 border-t border-stone-100 pt-4 dark:border-stone-800">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400">
+                <BarChart3 className="h-5 w-5" />
+              </div>
+              <h2 className="text-lg font-extrabold text-stone-900 dark:text-stone-50">
+                2024/2025 Cut-Off Z-Scores
+              </h2>
             </div>
           </div>
         </section>
