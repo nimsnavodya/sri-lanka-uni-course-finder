@@ -164,7 +164,7 @@ export default function LandingPage({
               </div>
             </div>
 
-            <div className="mt-4 flex items-center gap-3 pt-2 sm:mt-5">
+            <div className="mt-4 flex flex-col items-center justify-center gap-2.5 pt-2 text-center sm:mt-5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-800 sm:h-11 sm:w-11 sm:rounded-2xl dark:bg-red-950/60 dark:text-red-400">
                 <BookOpen className="h-5 w-5" />
               </div>
@@ -195,7 +195,7 @@ export default function LandingPage({
               </div>
             </div>
 
-            <div className="mt-4 flex items-center gap-3 pt-2 sm:mt-5">
+            <div className="mt-4 flex flex-col items-center justify-center gap-2.5 pt-2 text-center sm:mt-5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700 sm:h-11 sm:w-11 sm:rounded-2xl dark:bg-amber-950/60 dark:text-amber-400">
                 <BarChart3 className="h-5 w-5" />
               </div>
