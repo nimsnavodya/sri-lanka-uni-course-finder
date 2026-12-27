@@ -88,14 +88,31 @@ export default function LandingPage({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onToggleDark}
-            aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-600 shadow-xs transition hover:bg-stone-100 hover:text-stone-900 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-stone-100"
-          >
-            {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <nav aria-label="Primary navigation" className="hidden items-center gap-1 sm:flex">
+              <a
+                href="/universities/"
+                className="rounded-lg px-2.5 py-1.5 text-sm font-semibold text-stone-600 transition hover:bg-stone-100 hover:text-stone-900 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-stone-100"
+              >
+                Universities
+              </a>
+              <a
+                href="/streams/"
+                className="rounded-lg px-2.5 py-1.5 text-sm font-semibold text-stone-600 transition hover:bg-stone-100 hover:text-stone-900 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-stone-100"
+              >
+                A/L Streams
+              </a>
+            </nav>
+
+            <button
+              type="button"
+              onClick={onToggleDark}
+              aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-600 shadow-xs transition hover:bg-stone-100 hover:text-stone-900 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-stone-100"
+            >
+              {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+          </div>
         </div>
       </header>
 

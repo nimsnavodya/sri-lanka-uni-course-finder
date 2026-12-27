@@ -24,6 +24,21 @@ export default function Header({ darkMode, onToggleDark, shortlistCount, onOpenS
         </button>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
+            <a
+              href="/universities/"
+              className="rounded-lg px-2.5 py-1.5 text-sm font-semibold text-stone-600 transition hover:bg-stone-100 hover:text-stone-900 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-stone-100"
+            >
+              Universities
+            </a>
+            <a
+              href="/streams/"
+              className="rounded-lg px-2.5 py-1.5 text-sm font-semibold text-stone-600 transition hover:bg-stone-100 hover:text-stone-900 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-stone-100"
+            >
+              A/L Streams
+            </a>
+          </nav>
+
           <button
             type="button"
             onClick={onOpenShortlist}

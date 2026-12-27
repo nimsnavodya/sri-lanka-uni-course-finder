@@ -94,6 +94,41 @@ a:hover {
   white-space: nowrap;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+
+.header-nav {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+@media (min-width: 640px) {
+  .header-nav {
+    display: flex;
+  }
+}
+
+.header-nav a {
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header-nav a:hover {
+  background: var(--bg);
+  color: var(--text);
+  opacity: 1;
+}
+
 main {
   max-width: 52rem;
   margin: 0 auto;
