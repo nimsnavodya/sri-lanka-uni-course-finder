@@ -214,6 +214,14 @@ export default function LandingPage({
             <span className="font-semibold">{metadata.cutoffYear}</span> &bull; Independent guidance tool &mdash; not affiliated with UGC.
           </p>
           <nav aria-label="Site information" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <a href="/universities/" className="transition hover:text-stone-900 hover:underline dark:hover:text-stone-200">
+              Universities
+            </a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="/streams/" className="transition hover:text-stone-900 hover:underline dark:hover:text-stone-200">
+              A/L Streams
+            </a>
+            <span aria-hidden="true">&middot;</span>
             <a href="/about/" className="transition hover:text-stone-900 hover:underline dark:hover:text-stone-200">
               About
             </a>

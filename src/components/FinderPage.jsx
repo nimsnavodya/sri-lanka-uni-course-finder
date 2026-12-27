@@ -516,7 +516,7 @@ export default function FinderPage({ darkMode, onToggleDark, onGoHome }) {
       <footer className="no-print mt-12 border-t border-stone-200 bg-white py-6 text-center text-xs text-stone-500 dark:border-stone-800 dark:bg-stone-950 dark:text-stone-400">
         <div className="mx-auto max-w-7xl space-y-1 px-4">
           <p>
-            Data extracted from the official <span className="font-semibold">UGC Sri Lanka Student Handbook (Academic Year 2025/2026)</span>.
+            Data extracted from the official <span className="font-semibold">UGC Sri Lanka Student Handbook (Academic Year 2025/2026)</span> &bull; Independent guidance tool &mdash; not affiliated with UGC.
           </p>
           <p>
             <span className="font-semibold">*</span> 100% All-Island Merit &bull;{' '}
@@ -524,6 +524,14 @@ export default function FinderPage({ darkMode, onToggleDark, onGoHome }) {
             <span className="font-semibold">NQC</span> No Qualified Candidates
           </p>
           <nav aria-label="Site information" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pt-0.5">
+            <a href="/universities/" className="transition hover:text-stone-900 hover:underline dark:hover:text-stone-200">
+              Universities
+            </a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="/streams/" className="transition hover:text-stone-900 hover:underline dark:hover:text-stone-200">
+              A/L Streams
+            </a>
+            <span aria-hidden="true">&middot;</span>
             <a href="/about/" className="transition hover:text-stone-900 hover:underline dark:hover:text-stone-200">
               About
             </a>
