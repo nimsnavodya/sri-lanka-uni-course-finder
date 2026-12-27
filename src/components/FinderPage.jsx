@@ -523,6 +523,23 @@ export default function FinderPage({ darkMode, onToggleDark, onGoHome }) {
             <span className="font-semibold">#</span> Practical / Aptitude Test Required &bull;{' '}
             <span className="font-semibold">NQC</span> No Qualified Candidates
           </p>
+          <nav aria-label="Site information" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pt-0.5">
+            <a href="/about/" className="transition hover:text-stone-900 hover:underline dark:hover:text-stone-200">
+              About
+            </a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="/privacy/" className="transition hover:text-stone-900 hover:underline dark:hover:text-stone-200">
+              Privacy Policy
+            </a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="/terms/" className="transition hover:text-stone-900 hover:underline dark:hover:text-stone-200">
+              Terms &amp; Disclaimer
+            </a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="/contact/" className="transition hover:text-stone-900 hover:underline dark:hover:text-stone-200">
+              Contact
+            </a>
+          </nav>
         </div>
       </footer>
 

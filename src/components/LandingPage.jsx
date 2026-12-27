@@ -208,10 +208,29 @@ export default function LandingPage({
       </main>
 
       <footer className="border-t border-stone-200 bg-white py-5 text-center text-xs text-stone-500 dark:border-stone-800 dark:bg-stone-950 dark:text-stone-400">
-        <p>
-          Source: <span className="font-semibold">UGC Sri Lanka Student Handbook (Academic Year 2025/2026)</span> &bull; Cut-offs:{' '}
-          <span className="font-semibold">{metadata.cutoffYear}</span>
-        </p>
+        <div className="mx-auto max-w-5xl space-y-1.5 px-4">
+          <p>
+            Source: <span className="font-semibold">UGC Sri Lanka Student Handbook (Academic Year 2025/2026)</span> &bull; Cut-offs:{' '}
+            <span className="font-semibold">{metadata.cutoffYear}</span> &bull; Independent guidance tool &mdash; not affiliated with UGC.
+          </p>
+          <nav aria-label="Site information" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <a href="/about/" className="transition hover:text-stone-900 hover:underline dark:hover:text-stone-200">
+              About
+            </a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="/privacy/" className="transition hover:text-stone-900 hover:underline dark:hover:text-stone-200">
+              Privacy Policy
+            </a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="/terms/" className="transition hover:text-stone-900 hover:underline dark:hover:text-stone-200">
+              Terms &amp; Disclaimer
+            </a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="/contact/" className="transition hover:text-stone-900 hover:underline dark:hover:text-stone-200">
+              Contact
+            </a>
+          </nav>
+        </div>
       </footer>
     </div>
   );

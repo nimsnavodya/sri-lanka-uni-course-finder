@@ -1,0 +1,10 @@
+{
+  "name": "Sri Lanka State University Course Finder",
+  "short_name": "SL Uni Finder",
+  "description": "Find Sri Lankan State University courses and historical UGC 2024/2025 cut-off Z-scores using the 2025/2026 Student Handbook.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafaf9",
+  "theme_color": "#7f1d1d",
+  "lang": "en-LK"
+}
