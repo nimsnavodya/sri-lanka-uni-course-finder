@@ -10,7 +10,7 @@ const ROOT = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 
 // Change this single constant when connecting a custom domain.
-const SITE_URL = 'https://slunifinder.vercel.app';
+const SITE_URL = 'https://campuspotha.live';
 const LAST_MOD = '2026-12-27';
 
 const handbookData = JSON.parse(

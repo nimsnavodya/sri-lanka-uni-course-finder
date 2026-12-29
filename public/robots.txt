@@ -10,4 +10,4 @@ Allow: /
 User-agent: Google-Display-Ads-Bot
 Allow: /
 
-Sitemap: https://slunifinder.vercel.app/sitemap.xml
+Sitemap: https://campuspotha.live/sitemap.xml
