@@ -532,6 +532,14 @@ export default function FinderPage({ darkMode, onToggleDark, onGoHome }) {
               A/L Streams
             </a>
             <span aria-hidden="true">&middot;</span>
+            <a href="/districts/" className="transition hover:text-stone-900 hover:underline dark:hover:text-stone-200">
+              Districts
+            </a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="/courses/" className="transition hover:text-stone-900 hover:underline dark:hover:text-stone-200">
+              Courses
+            </a>
+            <span aria-hidden="true">&middot;</span>
             <a href="/about/" className="transition hover:text-stone-900 hover:underline dark:hover:text-stone-200">
               About
             </a>

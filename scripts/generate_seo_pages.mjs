@@ -11,13 +11,14 @@ const PUBLIC_DIR = path.join(ROOT, 'public');
 
 // Change this single constant when connecting a custom domain.
 const SITE_URL = 'https://campuspotha.live';
+const OG_IMAGE = `${SITE_URL}/og-image.png`;
 const ADSENSE_CLIENT = 'ca-pub-1329357852357769';
-const LAST_MOD = '2026-12-27';
+const LAST_MOD = '2026-12-30';
 
 const handbookData = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'src/data/handbookData.json'), 'utf-8'),
 );
-const { courses, districts, metadata } = handbookData;
+const { courses, districts, suspendedCourses = [], metadata } = handbookData;
 
 const UNI_META = {
   'UNIVERSITY OF COLOMBO': {
@@ -293,14 +294,24 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, bodyHtml
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="${esc(canonical)}" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icon-512.png" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Sri Lanka Uni Course Finder" />
+    <meta property="og:site_name" content="CampusPotha — Sri Lanka Uni Course Finder" />
     <meta property="og:locale" content="en_LK" />
     <meta property="og:url" content="${esc(canonical)}" />
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
+    <meta property="og:image" content="${OG_IMAGE}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CampusPotha — Sri Lanka State University Course Finder" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${esc(title)}" />
+    <meta name="twitter:description" content="${esc(description)}" />
+    <meta name="twitter:image" content="${OG_IMAGE}" />
     <link rel="stylesheet" href="/legal.css" />
     <meta name="google-adsense-account" content="${ADSENSE_CLIENT}" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>
@@ -317,6 +328,8 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, bodyHtml
           <nav class="header-nav" aria-label="Primary navigation">
             <a href="/universities/">Universities</a>
             <a href="/streams/">A/L Streams</a>
+            <a href="/districts/">Districts</a>
+            <a href="/courses/">Courses</a>
           </nav>
           <a class="back-link" href="/#finder">Open Finder &rarr;</a>
         </div>
@@ -339,6 +352,8 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, bodyHtml
         <a href="/">Home</a>
         <a href="/universities/">Universities</a>
         <a href="/streams/">A/L Streams</a>
+        <a href="/districts/">Districts</a>
+        <a href="/courses/">Courses</a>
         <a href="/about/">About &amp; Guide</a>
         <a href="/privacy/">Privacy Policy</a>
         <a href="/terms/">Terms &amp; Disclaimer</a>
@@ -370,6 +385,8 @@ function main() {
     { loc: '/about/', changefreq: 'monthly', priority: '0.8' },
     { loc: '/universities/', changefreq: 'monthly', priority: '0.9' },
     { loc: '/streams/', changefreq: 'monthly', priority: '0.9' },
+    { loc: '/districts/', changefreq: 'monthly', priority: '0.9' },
+    { loc: '/courses/', changefreq: 'monthly', priority: '0.9' },
   ];
 
   // 1. University summaries & individual pages
@@ -479,11 +496,18 @@ function main() {
     const canonicalPath = `/universities/${u.slug}/`;
     sitemapUrls.push({ loc: canonicalPath, changefreq: 'monthly', priority: '0.7' });
 
+    const uniSuspended =
+      u.slug === 'gampaha-wickramarachchi-university' && suspendedCourses.length > 0
+        ? `<h2>Temporarily Suspended Programmes (2025/2026)</h2>
+           <p class="sub-note">The following ${suspendedCourses.length} programmes appeared in the previous cut-off table but are temporarily suspended for Academic Year 2025/2026 in the official UGC Student Handbook:</p>
+           <ul>${suspendedCourses.map((sc) => `<li><strong>${esc(sc.courseName)}</strong> &mdash; ${esc(sc.reason)}</li>`).join('')}</ul>`
+        : '';
+
     writePage(
       `universities/${u.slug}/index.html`,
       renderLayout({
         title: `${u.displayName} Courses & 2024/2025 Cut-Off Z-Scores | UGC 2025/2026`,
-        description: `View all ${u.list.length} active degree courses at ${u.displayName} with UGC Uni-Codes, accepted A/L streams, durations, and 2024/2025 cut-off Z-score ranges.`,
+        description: `View all ${u.list.length} active degree ${u.list.length === 1 ? 'course' : 'courses'} at ${u.displayName} with UGC Uni-Codes, accepted A/L streams, durations, and 2024/2025 cut-off Z-score ranges.`,
         canonicalPath,
         breadcrumbs: [
           { name: 'Home', path: '/' },
@@ -538,6 +562,8 @@ function main() {
             and change each year. Always verify final Uni-Codes, O/L rules, and aptitude test dates on
             <a href="https://www.ugc.ac.lk/" target="_blank" rel="noopener noreferrer">ugc.ac.lk</a>.
           </div>
+
+          ${uniSuspended}
 
           <div class="cta-row">
             <a class="cta-btn" href="/#finder">Check Your Z-Score in Course Finder &rarr;</a>
@@ -697,6 +723,405 @@ function main() {
     );
   }
 
+  // 3. District cut-off pages (/districts/ hub + all 25 Sri Lankan districts)
+  const slugify = (str) =>
+    str
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+
+  const districtSummaries = districts.map((d) => {
+    const slug = slugify(d);
+    const list = [...enrichedCourses].sort((a, b) => {
+      const ca = typeof a.cutoffs[d] === 'number' ? a.cutoffs[d] : -999;
+      const cb = typeof b.cutoffs[d] === 'number' ? b.cutoffs[d] : -999;
+      if (cb !== ca) return cb - ca;
+      return a.courseName.localeCompare(b.courseName);
+    });
+    const numericVals = list.map((c) => c.cutoffs[d]).filter((v) => typeof v === 'number' && Number.isFinite(v));
+    const nqcCount = list.length - numericVals.length;
+    const maxCutoff = numericVals.length ? Math.max(...numericVals) : null;
+    const minCutoff = numericVals.length ? Math.min(...numericVals) : null;
+    return { name: d, slug, list, numericCount: numericVals.length, nqcCount, maxCutoff, minCutoff };
+  });
+
+  const districtDirCards = districtSummaries
+    .map((d) => {
+      const rangeStr =
+        d.minCutoff !== null && d.maxCutoff !== null
+          ? `${d.minCutoff.toFixed(4)} – ${d.maxCutoff.toFixed(4)}`
+          : 'NQC';
+      return `<a class="dir-card" href="/districts/${d.slug}/">
+        <span class="dir-card-title">${esc(d.name)} District</span>
+        <span class="dir-card-meta">${d.numericCount} cut-offs &bull; ${d.nqcCount} NQC &bull; Range: ${esc(rangeStr)}</span>
+      </a>`;
+    })
+    .join('\n');
+
+  writePage(
+    'districts/index.html',
+    renderLayout({
+      title: 'Z-Score Cut-Off Marks by District (All 25 Districts) | Sri Lanka UGC 2024/2025',
+      description:
+        'Check 2024/2025 Sri Lanka university cut-off Z-scores for all 25 administrative districts including Colombo, Gampaha, Kandy, Galle, Kurunegala, Jaffna, Matara, and more.',
+      canonicalPath: '/districts/',
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Districts', path: '/districts/' },
+      ],
+      wide: true,
+      bodyHtml: `
+        <h1>Z-Score Cut-Off Marks by District (All 25 Districts)</h1>
+        <p class="updated">UGC Student Handbook 2025/2026 &bull; Cut-off Z-scores: ${esc(metadata.cutoffYear)}</p>
+        <p>
+          Under Sri Lanka&rsquo;s university admission quota system, up to 55% of seats in most degree programmes are
+          allocated on <strong>District Merit</strong> and up to 5% to underprivileged districts (except All-Island Merit
+          <code>*</code> courses). Choose your administrative district below to browse all ${courses.length} active
+          courses and 2024/2025 cut-off Z-scores.
+        </p>
+        <div class="dir-grid">${districtDirCards}</div>
+        <div class="cta-row">
+          <a class="cta-btn" href="/#finder">Filter by Your Z-Score &amp; 3 Subjects &rarr;</a>
+          <a class="pill" href="/courses/">Popular Degree Categories</a>
+        </div>
+      `,
+    }),
+  );
+
+  for (const d of districtSummaries) {
+    const canonicalPath = `/districts/${d.slug}/`;
+    sitemapUrls.push({ loc: canonicalPath, changefreq: 'monthly', priority: '0.75' });
+
+    const otherDistricts = districtSummaries
+      .filter((o) => o.slug !== d.slug)
+      .map((o) => `<a class="pill" href="/districts/${o.slug}/">${esc(o.name)}</a>`)
+      .join('');
+
+    const rowsHtml = d.list
+      .map((c) => {
+        const uMeta = UNI_META[c.university];
+        const uniLink = `<a href="/universities/${uMeta.slug}/">${esc(uMeta.shortName)}</a>`;
+        return `<tr>
+          <td class="mono">${esc(c.uniCode)}</td>
+          <td><strong>${esc(c.courseName)}</strong></td>
+          <td>${uniLink}</td>
+          <td class="mono num">${esc(fmtCutoff(c.cutoffs[d.name]))}</td>
+          <td class="mono num">${esc(getCourseRangeText(c))}</td>
+          <td>${getFlagsHtml(c)}</td>
+        </tr>`;
+      })
+      .join('\n');
+
+    writePage(
+      `districts/${d.slug}/index.html`,
+      renderLayout({
+        title: `${d.name} District Z-Score Cut-Off Marks 2024/2025 | CampusPotha UGC`,
+        description: `Complete 2024/2025 university cut-off Z-scores for ${d.name} district across all ${courses.length} Sri Lankan state university degree programmes (after re-scrutiny).`,
+        canonicalPath,
+        breadcrumbs: [
+          { name: 'Home', path: '/' },
+          { name: 'Districts', path: '/districts/' },
+          { name: d.name, path: canonicalPath },
+        ],
+        wide: true,
+        bodyHtml: `
+          <h1>${esc(d.name)} District &mdash; 2024/2025 Cut-Off Z-Scores</h1>
+          <p class="updated">UGC 2025/2026 Student Handbook &bull; ${esc(metadata.cutoffYear)}</p>
+
+          <div class="stat-grid">
+            <div class="stat"><span class="stat-num">${courses.length}</span><span class="stat-label">Active Courses</span></div>
+            <div class="stat"><span class="stat-num">${d.numericCount}</span><span class="stat-label">Numeric Cut-Offs</span></div>
+            <div class="stat"><span class="stat-num">${d.maxCutoff !== null ? d.maxCutoff.toFixed(4) : 'NQC'}</span><span class="stat-label">Highest Cut-Off</span></div>
+            <div class="stat"><span class="stat-num">${d.nqcCount}</span><span class="stat-label">NQC in ${esc(d.name)}</span></div>
+          </div>
+
+          <p>
+            This directory lists every active Sri Lankan state university course alongside its previous-year
+            <strong>${esc(d.name)} district cut-off Z-score</strong> (2024/2025 intake, after re-scrutiny) and the
+            overall 25-district min&ndash;max range. Remember that courses marked <code>*</code> use 100% All-Island Merit,
+            while <code>NQC</code> indicates no qualified candidates were selected from ${esc(d.name)} under that row.
+          </p>
+
+          <div class="pill-row" aria-label="Browse by A/L stream">${streamSummaries
+            .map((st) => `<a class="pill" href="/streams/${st.slug}/">${esc(st.label)}</a>`)
+            .join('')}</div>
+
+          <h2>All Active Courses for ${esc(d.name)} District</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="mono">Uni-Code</th>
+                  <th>Course of Study</th>
+                  <th>University</th>
+                  <th class="mono num">${esc(d.name)}</th>
+                  <th class="mono num">25-District Range</th>
+                  <th>Flags</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+
+          <h2>Other Districts</h2>
+          <div class="pill-row">${otherDistricts}</div>
+
+          <div class="cta-row">
+            <a class="cta-btn" href="/#finder">Check Your ${esc(d.name)} Z-Score in Course Finder &rarr;</a>
+            <a class="pill" href="/districts/">&larr; All 25 Districts</a>
+          </div>
+        `,
+      }),
+    );
+  }
+
+  // 4. High-intent degree category pages (/courses/ hub + 8 popular search guides)
+  const COURSE_CATEGORIES = [
+    {
+      slug: 'medicine',
+      shortTitle: 'Medicine, Dental & Vet',
+      title: 'Medicine, Dental Surgery & Veterinary Science Cut-Off Z-Scores 2024/2025',
+      description:
+        'Compare 2024/2025 Sri Lanka university cut-off Z-scores for Medicine (MBBS), Dental Surgery (BDS), Veterinary Science, Pharmacy, Physiotherapy, Nursing, and MLS.',
+      intro: [
+        'Medical and clinical health degrees are among the most competitive Biological Science programmes in Sri Lanka. All core medical, dental, veterinary, and allied health degrees strictly require Biology, Chemistry, and Physics at G.C.E. (A/L).',
+        'Students offering Agriculture instead of Physics remain eligible for Biological Science and Agriculture degrees, but are not eligible for Medicine, Dental Surgery, Veterinary Science, or Allied Health Science programmes.',
+      ],
+      match: (c) =>
+        /\b(MEDICINE|DENTAL|VETERINARY|PHARMACY|PHYSIOTHERAPY|NURSING|MEDICAL LABORATORY|RADIOGRAPHY|OPTOMETRY|SPEECH|OCCUPATIONAL THERAPY|HEALTH PROMOTION|AYURVEDA|SIDDHA|UNANI)\b/i.test(
+          c.courseName,
+        ),
+    },
+    {
+      slug: 'engineering',
+      shortTitle: 'Engineering Degrees',
+      title: 'Sri Lanka State University Engineering Cut-Off Z-Scores 2024/2025',
+      description:
+        'Browse 2024/2025 cut-off Z-scores for Engineering (Moratuwa, Peradeniya, Ruhuna, Jaffna, SEUSL, SJP), EM, TM, and related engineering degree programmes.',
+      intro: [
+        'Core Bachelor of the Science of Engineering Honours degrees require Combined Mathematics, Physics, and Chemistry in the Physical Science stream. Candidates offering ICT instead of Chemistry are not eligible for core Engineering (008) but can apply for IT, Computer Science, AI, and Physical Science–ICT.',
+        'Compare Colombo and 25-district ranges across all state engineering faculties below, and confirm specialized intakes such as Earth Resources Engineering (EM) and Textile & Apparel Engineering (TM) at University of Moratuwa.',
+      ],
+      match: (c) =>
+        /\bENGINEERING\b/i.test(c.courseName) && !/\bENGINEERING TECHNOLOGY\b/i.test(c.courseName),
+    },
+    {
+      slug: 'computer-science-it',
+      shortTitle: 'CS, Software, AI & IT',
+      title: 'Computer Science, Software Engineering, AI & IT Cut-Off Z-Scores 2024/2025',
+      description:
+        'Compare 2024/2025 Sri Lanka university cut-off Z-scores for Computer Science, Software Engineering, Artificial Intelligence, Data Science, IT, IS, and Cyber Security.',
+      intro: [
+        'Computing and IT programmes span multiple Sri Lankan universities — including UCSC, Moratuwa, Colombo, Peradeniya, Kelaniya, Sri Jayewardenepura, Ruhuna, Jaffna, and Vavuniya. Several degrees accept students from Physical Science (including Maths + Physics + ICT), Commerce, and even Technology streams depending on the Uni-Code.',
+        'Pay close attention to G.C.E. (O/L) Mathematics/English prerequisites and aptitude test (#) requirements on selected IT and Information Systems degrees.',
+      ],
+      match: (c) =>
+        /\b(COMPUTER SCIENCE|SOFTWARE ENGINEERING|ARTIFICIAL INTELLIGENCE|DATA SCIENCE|INFORMATION TECHNOLOGY|INFORMATION SYSTEMS|CYBER SECURITY|NETWORKING|ICT|COMPUTING)\b/i.test(
+          c.courseName,
+        ),
+    },
+    {
+      slug: 'law',
+      shortTitle: 'Law (LL.B.)',
+      title: 'Sri Lanka University Law Degree (LL.B.) Cut-Off Z-Scores 2024/2025',
+      description:
+        'Check 2024/2025 cut-off Z-scores for Law (Uni-Code 025) at University of Colombo, University of Peradeniya, and University of Jaffna across all 25 districts.',
+      intro: [
+        'Bachelor of Laws (LL.B.) Honours programmes in Sri Lanka are open across multiple A/L streams (including Arts, Commerce, Biological Science, and Physical Science) subject to official UGC subject and O/L credit rules.',
+        'Use the interactive Course Finder to inspect exact cut-offs for your district across Colombo (025A), Peradeniya (025B), and Jaffna (025E).',
+      ],
+      match: (c) => /\bLAW\b/i.test(c.courseName),
+    },
+    {
+      slug: 'management-commerce',
+      shortTitle: 'Management & Commerce',
+      title: 'Management, Accounting, Finance & Commerce Cut-Off Z-Scores 2024/2025',
+      description:
+        'Explore 2024/2025 Sri Lanka university cut-off Z-scores for Management, Accountancy, Finance, Marketing, Business Science, Entrepreneurship, and Tourism degrees.',
+      intro: [
+        'Commerce and Management faculties form one of the largest undergraduate intakes across Sri Lankan state universities. Note that certain courses such as Management Studies (TV) and MIT have split-stream Section 9 cut-off rows depending on whether you apply from Commerce or another stream.',
+        'Always verify your exact Uni-Code and any O/L English/Mathematics credit requirements inside the official UGC Student Handbook before submitting preferences.',
+      ],
+      match: (c) =>
+        /\b(MANAGEMENT|COMMERCE|ACCOUNTING|ACCOUNTANCY|FINANCE|MARKETING|ENTREPRENEURSHIP|BUSINESS|ECONOMICS|TOURISM|HOSPITALITY|ESTATE|BANKING|INSURANCE|HUMAN RESOURCE)\b/i.test(
+          c.courseName,
+        ),
+    },
+    {
+      slug: 'physical-science-ict',
+      shortTitle: 'Physical & Applied Science',
+      title: 'Physical Science, Physical Science–ICT & Applied Science Cut-Off Z-Scores 2024/2025',
+      description:
+        'View 2024/2025 cut-off Z-scores for Physical Science (013), Physical Science–ICT (108), Applied Sciences (015), Industrial Statistics, and Mathematics programmes.',
+      intro: [
+        'Physical Science, Physical Science–ICT, and Applied Science degrees provide flexible pathways into mathematics, physics, computing, statistics, and quantitative research careers. Students with Combined Maths + Physics + ICT qualify specifically for Physical Science–ICT (108) and selected Applied Science intakes.',
+        'Check whether a degree is open to Maths + Physics + Chemistry only or also accepts ICT using our interactive subject-combination filter.',
+      ],
+      match: (c) =>
+        /\b(PHYSICAL SCIENCE|APPLIED SCIENCE|STATISTICS|MATHEMATICS|PHYSICS|CHEMISTRY|INDUSTRIAL INFORMATION|FINANCIAL MATHEMATICS)\b/i.test(
+          c.courseName,
+        ),
+    },
+    {
+      slug: 'technology-et-bst',
+      shortTitle: 'Technology (ET & BST)',
+      title: 'Engineering Technology (ET) & Biosystems Technology (BST) Cut-Offs 2024/2025',
+      description:
+        'Compare 2024/2025 Sri Lanka cut-off Z-scores for BET (Engineering Technology), BBST (Biosystems Technology), and Technology-stream ICT degree programmes.',
+      intro: [
+        'Sri Lanka’s Technology stream offers dedicated Honours degrees in Engineering Technology (BET), Biosystems Technology (BST / BBST), and Information Communication Technology (Uni-Code 104 for Technology stream applicants).',
+        'Because multiple technology programmes share similar titles, double-check the exact Uni-Code and university when building your preference order.',
+      ],
+      match: (c) =>
+        /\b(ENGINEERING TECHNOLOGY|BIOSYSTEMS TECHNOLOGY|TECHNOLOGY \(|TECH STREAM|FOOD TECHNOLOGY|AGRO TECHNOLOGY|BIOTECHNOLOGY)\b/i.test(
+          c.courseName,
+        ) || c.courseCode === '104',
+    },
+    {
+      slug: 'aptitude-test-courses',
+      shortTitle: 'Aptitude Test (#) Courses',
+      title: 'All Sri Lanka University Aptitude & Practical Test (#) Courses 2025/2026',
+      description:
+        'Complete list of all 24 Sri Lankan state university degree programmes requiring an aptitude or practical test (#), with Uni-Codes and 2024/2025 cut-off Z-scores.',
+      intro: [
+        'Courses marked with # in the UGC Student Handbook require applicants to pass a university-conducted practical or aptitude test in addition to meeting A/L eligibility and Z-score cut-offs.',
+        'Because test registration deadlines often close before or shortly after university application windows, check individual university websites and ugc.ac.lk early so you do not miss required exams.',
+      ],
+      match: (c) => Boolean(c.hasAptitudeTest),
+    },
+  ];
+
+  const categorySummaries = COURSE_CATEGORIES.map((cat) => {
+    const list = enrichedCourses
+      .filter(cat.match)
+      .sort((a, b) => {
+        const ca = typeof a.cutoffs.Colombo === 'number' ? a.cutoffs.Colombo : -999;
+        const cb = typeof b.cutoffs.Colombo === 'number' ? b.cutoffs.Colombo : -999;
+        if (cb !== ca) return cb - ca;
+        return a.courseName.localeCompare(b.courseName);
+      });
+    const uniCount = new Set(list.map((c) => c.university)).size;
+    return { ...cat, list, uniCount };
+  });
+
+  const catDirCards = categorySummaries
+    .map(
+      (cat) => `<a class="dir-card" href="/courses/${cat.slug}/">
+        <span class="dir-card-title">${esc(cat.shortTitle)}</span>
+        <span class="dir-card-meta">${cat.list.length} courses across ${cat.uniCount} universities &bull; 2024/2025 cut-offs</span>
+      </a>`,
+    )
+    .join('\n');
+
+  writePage(
+    'courses/index.html',
+    renderLayout({
+      title: 'Popular Sri Lanka University Degree Guides & Cut-Off Z-Scores | CampusPotha',
+      description:
+        'Browse popular Sri Lankan state university course categories including Medicine, Engineering, Computer Science & IT, Law, Management, Physical Science, ET/BST, and Aptitude Test (#) courses.',
+      canonicalPath: '/courses/',
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Courses', path: '/courses/' },
+      ],
+      wide: true,
+      bodyHtml: `
+        <h1>Popular University Course Categories &amp; Cut-Offs</h1>
+        <p class="updated">UGC Student Handbook 2025/2026 &bull; Cut-off Z-scores: ${esc(metadata.cutoffYear)}</p>
+        <p>
+          Looking for Medicine, Engineering, Computer Science, Law, Management, or Aptitude Test (<code>#</code>)
+          cut-offs? Choose a popular degree category below to compare Uni-Codes, universities, and 2024/2025 Z-score
+          ranges.
+        </p>
+        <div class="dir-grid">${catDirCards}</div>
+        <div class="cta-row">
+          <a class="cta-btn" href="/#finder">Open Interactive Course Finder &rarr;</a>
+          <a class="pill" href="/districts/">Browse by District</a>
+        </div>
+      `,
+    }),
+  );
+
+  for (const cat of categorySummaries) {
+    const canonicalPath = `/courses/${cat.slug}/`;
+    sitemapUrls.push({ loc: canonicalPath, changefreq: 'monthly', priority: '0.85' });
+
+    const otherCats = categorySummaries
+      .filter((o) => o.slug !== cat.slug)
+      .map((o) => `<a class="pill" href="/courses/${o.slug}/">${esc(o.shortTitle)}</a>`)
+      .join('');
+
+    const rowsHtml = cat.list
+      .map((c) => {
+        const uMeta = UNI_META[c.university];
+        const uniLink = `<a href="/universities/${uMeta.slug}/">${esc(uMeta.shortName)}</a>`;
+        return `<tr>
+          <td class="mono">${esc(c.uniCode)}</td>
+          <td><strong>${esc(c.courseName)}</strong></td>
+          <td>${uniLink}</td>
+          <td class="mono num">${esc(fmtCutoff(c.cutoffs.Colombo))}</td>
+          <td class="mono num">${esc(getCourseRangeText(c))}</td>
+          <td>${getFlagsHtml(c)}</td>
+        </tr>`;
+      })
+      .join('\n');
+
+    writePage(
+      `courses/${cat.slug}/index.html`,
+      renderLayout({
+        title: `${cat.title} | CampusPotha UGC`,
+        description: cat.description,
+        canonicalPath,
+        breadcrumbs: [
+          { name: 'Home', path: '/' },
+          { name: 'Courses', path: '/courses/' },
+          { name: cat.shortTitle, path: canonicalPath },
+        ],
+        wide: true,
+        bodyHtml: `
+          <h1>${esc(cat.title)}</h1>
+          <p class="updated">UGC 2025/2026 Student Handbook &bull; ${esc(metadata.cutoffYear)}</p>
+
+          <div class="stat-grid">
+            <div class="stat"><span class="stat-num">${cat.list.length}</span><span class="stat-label">Matching Courses</span></div>
+            <div class="stat"><span class="stat-num">${cat.uniCount}</span><span class="stat-label">Universities</span></div>
+            <div class="stat"><span class="stat-num">${cat.list.filter((c) => c.hasAptitudeTest).length}</span><span class="stat-label">Aptitude Test (#)</span></div>
+            <div class="stat"><span class="stat-num">${cat.list.filter((c) => c.olRequirements).length}</span><span class="stat-label">With O/L Rules</span></div>
+          </div>
+
+          ${cat.intro.map((p) => `<p>${esc(p)}</p>`).join('\n')}
+
+          <h2>Courses &amp; 2024/2025 Cut-Off Z-Scores</h2>
+          <p class="sub-note">Sorted by Colombo district cut-off (high to low). Click any university name to explore its complete course directory.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="mono">Uni-Code</th>
+                  <th>Course of Study</th>
+                  <th>University</th>
+                  <th class="mono num">Colombo</th>
+                  <th class="mono num">25-District Range</th>
+                  <th>Flags</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+
+          <h2>More Course Categories</h2>
+          <div class="pill-row">${otherCats}</div>
+
+          <div class="cta-row">
+            <a class="cta-btn" href="/#finder">Filter by Your District &amp; Z-Score &rarr;</a>
+            <a class="pill" href="/courses/">&larr; All Course Categories</a>
+          </div>
+        `,
+      }),
+    );
+  }
+
   // Policy pages at end of sitemap
   sitemapUrls.push(
     { loc: '/privacy/', changefreq: 'yearly', priority: '0.5' },
@@ -721,7 +1146,7 @@ function main() {
   fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
 
   console.log(
-    `Generated ${uniSummaries.length} university pages + hub, ${streamSummaries.length} stream pages + hub, and sitemap.xml (${sitemapUrls.length} URLs).`,
+    `Generated ${uniSummaries.length} university pages + hub, ${streamSummaries.length} stream pages + hub, ${districtSummaries.length} district pages + hub, ${categorySummaries.length} course category pages + hub, and sitemap.xml (${sitemapUrls.length} URLs).`,
   );
 }
 

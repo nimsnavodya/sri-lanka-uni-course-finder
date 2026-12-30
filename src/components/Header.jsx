@@ -37,6 +37,18 @@ export default function Header({ darkMode, onToggleDark, shortlistCount, onOpenS
             >
               A/L Streams
             </a>
+            <a
+              href="/districts/"
+              className="rounded-lg px-2.5 py-1.5 text-sm font-semibold text-stone-600 transition hover:bg-stone-100 hover:text-stone-900 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-stone-100"
+            >
+              Districts
+            </a>
+            <a
+              href="/courses/"
+              className="rounded-lg px-2.5 py-1.5 text-sm font-semibold text-stone-600 transition hover:bg-stone-100 hover:text-stone-900 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-stone-100"
+            >
+              Courses
+            </a>
           </nav>
 
           <button

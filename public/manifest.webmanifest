@@ -1,10 +1,23 @@
 {
-  "name": "Sri Lanka State University Course Finder",
-  "short_name": "SL Uni Finder",
+  "name": "CampusPotha — Sri Lanka State University Course Finder",
+  "short_name": "CampusPotha",
   "description": "Find Sri Lankan State University courses and historical UGC 2024/2025 cut-off Z-scores using the 2025/2026 Student Handbook.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#fafaf9",
   "theme_color": "#7f1d1d",
-  "lang": "en-LK"
+  "lang": "en-LK",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
 }
