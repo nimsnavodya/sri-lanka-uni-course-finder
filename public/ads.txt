@@ -1,3 +1,1 @@
-# Google AdSense Authorized Digital Sellers (ads.txt)
-# Replace XXXXXXXXXXXXXXXX with your real 16-digit Publisher ID from AdSense, then uncomment the line below.
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-1329357852357769, DIRECT, f08c47fec0942fa0

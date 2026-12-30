@@ -11,6 +11,7 @@ const PUBLIC_DIR = path.join(ROOT, 'public');
 
 // Change this single constant when connecting a custom domain.
 const SITE_URL = 'https://campuspotha.live';
+const ADSENSE_CLIENT = 'ca-pub-1329357852357769';
 const LAST_MOD = '2026-12-27';
 
 const handbookData = JSON.parse(
@@ -301,6 +302,8 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, bodyHtml
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
     <link rel="stylesheet" href="/legal.css" />
+    <meta name="google-adsense-account" content="${ADSENSE_CLIENT}" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>
     <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': schemaGraph }).replaceAll('<', '\\u003c')}</script>
   </head>
   <body>
